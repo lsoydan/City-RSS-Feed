@@ -81,7 +81,7 @@
       overflow: hidden;
     }
 
-    h1, h2, h3, h4, button, .nav-btn, .pill-btn, .nav-search-btn, .load-more-btn, .category-badge {
+    h1, h2, h3, h4, button, .nav-btn, .pill-btn, .load-more-btn, .category-badge {
       font-family: var(--font-header);
     }
 
@@ -99,18 +99,21 @@
       top: -9999px;
     }
 
-    /* 1. Top Navigation Bar with Integrated Search */
+    /* 1. Top Navigation Bar + Expandable Search Drawer */
     .navbar {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-top {
       padding: 12px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
     }
 
     .nav-brand {
@@ -130,21 +133,114 @@
       object-fit: contain;
     }
 
-    .nav-search-form {
+    .nav-actions {
       display: flex;
-      align-items: stretch;
-      flex: 1;
-      max-width: 460px;
-      height: var(--nav-control-height);
-      background: var(--pure-white);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      transition: border-color 0.15s;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      flex-shrink: 0;
     }
 
-    .nav-search-form:focus-within {
-      border-color: var(--cha-blue);
+    /* Search Icon Toggle Button (Matches Chattanooga.gov reference) */
+    .nav-search-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--nav-control-height);
+      height: var(--nav-control-height);
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--cha-blue);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .nav-search-toggle:hover,
+    .navbar.search-expanded .nav-search-toggle {
+      background-color: #EBF2F5;
+      color: var(--cha-blue);
+    }
+
+    .nav-search-toggle svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .nav-search-toggle .icon-close {
+      display: none;
+    }
+
+    .navbar.search-expanded .nav-search-toggle .icon-search {
+      display: none;
+    }
+
+    .navbar.search-expanded .nav-search-toggle .icon-close {
+      display: block;
+    }
+
+    /* Expandable Full-Width Search Drawer Underneath Navbar */
+    .nav-search-drawer {
+      display: none;
+      background: var(--pure-white);
+      border-top: 1px solid var(--border-light);
+      padding: 20px 32px;
+      box-shadow: 0 10px 24px rgba(0, 67, 96, 0.08);
+    }
+
+    .navbar.search-expanded .nav-search-drawer {
+      display: block;
+      animation: drawerSlideDown 0.16s ease-out;
+    }
+
+    @keyframes drawerSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-search-drawer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-search-prompt {
+      font-family: var(--font-header);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-search-pill-form {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 780px;
+      height: 46px;
+      background: var(--pure-white);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 0 8px 0 20px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .nav-search-pill-form:focus-within {
+      border-color: var(--bridge-blue);
+      box-shadow: 0 0 0 3px rgba(0, 163, 189, 0.18);
     }
 
     .nav-search-input {
@@ -152,42 +248,40 @@
       min-width: 0;
       height: 100%;
       border: none;
-      padding: 0 14px;
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 15px;
       color: var(--ink-primary);
-      background: var(--pure-white);
+      background: transparent;
       outline: none;
     }
 
     .nav-search-input::placeholder {
       color: var(--ink-muted);
-      font-style: italic;
     }
 
-    .nav-search-btn {
-      height: 100%;
-      background-color: var(--cha-blue);
-      color: var(--pure-white);
-      border: none;
-      padding: 0 18px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      transition: background-color 0.15s;
-      flex-shrink: 0;
-    }
-
-    .nav-search-btn:hover {
-      background-color: var(--bridge-blue);
-    }
-
-    .nav-actions {
-      display: flex;
+    .nav-search-submit {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--cha-blue);
+      cursor: pointer;
+      padding: 0;
       flex-shrink: 0;
+      transition: background-color 0.15s;
+    }
+
+    .nav-search-submit:hover {
+      background-color: #EBF2F5;
+    }
+
+    .nav-search-submit svg {
+      width: 18px;
+      height: 18px;
     }
 
     /* Language Dropdown with Globe + Chevron */
@@ -964,13 +1058,18 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 960px) {
-      .navbar {
-        flex-wrap: wrap;
+      .navbar-top {
         padding: 12px 20px;
       }
-      .nav-search-form {
-        order: 3;
-        flex: 1 1 100%;
+      .nav-search-drawer {
+        padding: 16px 20px;
+      }
+      .nav-search-drawer-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .nav-search-pill-form {
         max-width: 100%;
       }
       .hero {
@@ -1007,20 +1106,26 @@
       :root {
         --nav-control-height: 36px;
       }
-      .navbar {
+      .navbar-top {
         padding: 12px 16px;
-        gap: 12px;
+        gap: 8px;
       }
       .nav-logo {
-        height: 34px;
+        height: 32px;
+      }
+      .nav-actions {
+        gap: 6px;
       }
       .nav-btn {
-        padding: 0 12px;
+        padding: 0 11px;
         font-size: 13px;
       }
       .lang-select {
         font-size: 13px;
-        padding: 0 26px 0 30px;
+        padding: 0 24px 0 28px;
+      }
+      .nav-search-prompt {
+        font-size: 1.05rem;
       }
       .hero {
         min-height: 300px;
@@ -1048,41 +1153,82 @@
 <body>
   <div id="google_translate_element"></div>
 
-  <!-- 1. Top Navigation with Search Bar -->
-  <header class="navbar">
-    <a href="#" class="nav-brand" onclick="resetAllFilters(); return false;">
-      <img src="city-logo.jpg" alt="City of Chattanooga" class="nav-logo" onerror="this.onerror=null; this.src='logo.png';">
-    </a>
+  <!-- 1. Top Navigation with Right-Aligned Search Trigger & Expandable Search Drawer -->
+  <header
+    id="mainNavbar"
+    class="navbar"
+    onmouseenter="openSearchDrawer(false)"
+    onmouseleave="handleNavbarMouseLeave()"
+  >
+    <div class="navbar-top">
+      <a href="#" class="nav-brand" onclick="resetAllFilters(); return false;">
+        <img src="city-logo.jpg" alt="City of Chattanooga" class="nav-logo" onerror="this.onerror=null; this.src='logo.png';">
+      </a>
 
-    <form class="nav-search-form" onsubmit="handleSearchSubmit(event)">
-      <input
-        type="text"
-        id="searchBar"
-        class="nav-search-input"
-        placeholder="I am searching for..."
-        oninput="applyFilters()"
-      >
-      <button type="submit" class="nav-search-btn">Search</button>
-    </form>
+      <div class="nav-actions">
+        <!-- Search Icon Trigger Button -->
+        <button
+          type="button"
+          id="searchToggleBtn"
+          class="nav-search-toggle"
+          aria-label="Toggle search bar"
+          aria-expanded="false"
+          aria-controls="navSearchDrawer"
+          onmouseenter="openSearchDrawer(true)"
+          onclick="toggleSearchDrawer()"
+        >
+          <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
 
-    <div class="nav-actions">
-      <div class="lang-select-wrapper">
-        <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="2" y1="12" x2="22" y2="12"></line>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-        </svg>
-        <select id="langSelect" class="lang-select" aria-label="Select language" onchange="changeLanguage(this.value)">
-          <option value="en">English</option>
-          <option value="es">Español</option>
-        </select>
-        <svg class="lang-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+        <!-- Language Dropdown -->
+        <div class="lang-select-wrapper">
+          <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select id="langSelect" class="lang-select" aria-label="Select language" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <svg class="lang-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <a href="https://chattanooga.gov" target="_blank" rel="noopener" class="nav-btn">City website</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiqIRddsindAw5gyvsWw0bCnnbzBgxh0-rZzzk7JJ1WYTziQ/viewform?usp=sharing&ouid=103538615642769301622" target="_blank" rel="noopener" class="nav-btn">Help</a>
       </div>
+    </div>
 
-      <a href="https://chattanooga.gov" target="_blank" rel="noopener" class="nav-btn">City website</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiqIRddsindAw5gyvsWw0bCnnbzBgxh0-rZzzk7JJ1WYTziQ/viewform?usp=sharing&ouid=103538615642769301622" target="_blank" rel="noopener" class="nav-btn">Help</a>
+    <!-- Full-Width Search Bar Drawer Underneath -->
+    <div id="navSearchDrawer" class="nav-search-drawer">
+      <div class="nav-search-drawer-inner">
+        <span class="nav-search-prompt">What can we help you find today?</span>
+
+        <form class="nav-search-pill-form" onsubmit="handleSearchSubmit(event)">
+          <input
+            type="text"
+            id="searchBar"
+            class="nav-search-input"
+            placeholder="Example: Events, Parks, Jobs, 311..."
+            oninput="applyFilters()"
+          >
+          <button type="submit" class="nav-search-submit" aria-label="Submit search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
     </div>
   </header>
 
@@ -1270,6 +1416,50 @@
     let renderedPostsById = new Map();
     let visibleGridCount = 12;
     const PAGE_SIZE = 12;
+    let searchPinnedOpen = false;
+
+    /* Expandable Search Drawer Controls */
+    function setSearchDrawerState(isOpen, shouldFocus = false) {
+      const navbar = document.getElementById('mainNavbar');
+      const toggleBtn = document.getElementById('searchToggleBtn');
+      navbar.classList.toggle('search-expanded', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen && shouldFocus) {
+        setTimeout(() => document.getElementById('searchBar').focus(), 20);
+      }
+    }
+
+    function openSearchDrawer(fromTrigger = false) {
+      if (fromTrigger) {
+        setSearchDrawerState(true, true);
+      }
+    }
+
+    function toggleSearchDrawer() {
+      const navbar = document.getElementById('mainNavbar');
+      const willOpen = !navbar.classList.contains('search-expanded');
+      searchPinnedOpen = willOpen;
+      if (!willOpen) {
+        document.getElementById('searchBar').blur();
+      }
+      setSearchDrawerState(willOpen, willOpen);
+    }
+
+    function handleNavbarMouseLeave() {
+      const input = document.getElementById('searchBar');
+      if (!searchPinnedOpen && document.activeElement !== input && !input.value.trim()) {
+        setSearchDrawerState(false, false);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const navbar = document.getElementById('mainNavbar');
+      const input = document.getElementById('searchBar');
+      if (navbar.classList.contains('search-expanded') && !navbar.contains(e.target) && !input.value.trim()) {
+        searchPinnedOpen = false;
+        setSearchDrawerState(false, false);
+      }
+    });
 
     function changeLanguage(langCode) {
       const combo = document.querySelector('.goog-te-combo');
@@ -1311,6 +1501,8 @@
       activeDepartment = "All departments";
       document.getElementById('searchBar').value = "";
       document.getElementById('deptFilter').value = "All departments";
+      searchPinnedOpen = false;
+      setSearchDrawerState(false, false);
       document.querySelectorAll('.pill-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.category === "All updates");
       });
@@ -1730,8 +1922,13 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('postModal').classList.contains('open')) {
-        closePostModal();
+      if (e.key === 'Escape') {
+        if (document.getElementById('postModal').classList.contains('open')) {
+          closePostModal();
+        } else if (document.getElementById('mainNavbar').classList.contains('search-expanded')) {
+          searchPinnedOpen = false;
+          setSearchDrawerState(false, false);
+        }
       }
     });
 
