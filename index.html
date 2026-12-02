@@ -115,6 +115,7 @@
     .nav-brand {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       line-height: 0;
       text-decoration: none;
       color: var(--ink-primary);
@@ -126,6 +127,7 @@
       width: auto;
       display: block;
       object-fit: contain;
+      transform: translateY(3px);
     }
 
     .nav-search-form {
@@ -256,35 +258,50 @@
       color: var(--pure-white);
     }
 
-    /* 2. Hero Section (Solid CHA Blue, no gradients) */
+    /* 2. Hero Section with Walnut Street Bridge Photo + Solid CHA Blue Tint (No Gradients) */
     .hero {
       background-color: var(--cha-blue);
+      background-image: url('hero-bridge.jpg');
+      background-size: cover;
+      background-position: center 48%;
+      background-repeat: no-repeat;
       color: var(--pure-white);
-      padding: 56px 24px;
+      padding: 88px 24px;
       text-align: center;
       position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 67, 96, 0.52);
+      z-index: 1;
     }
 
     .hero-inner {
       max-width: 720px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
     .hero h1 {
-      font-size: 2.65rem;
+      font-size: 2.75rem;
       font-weight: 800;
       letter-spacing: -0.015em;
       margin: 0 0 12px 0;
       color: var(--pure-white);
       line-height: 1.15;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
     }
 
     .hero p {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--pure-white);
-      opacity: 0.92;
       margin: 0;
-      font-weight: 400;
+      font-weight: 500;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
     }
 
     /* Main Container */
@@ -964,16 +981,17 @@
       }
       .nav-logo {
         height: 34px;
+        transform: translateY(2px);
       }
       .nav-btn {
         padding: 7px 12px;
         font-size: 13px;
       }
       .hero {
-        padding: 40px 16px;
+        padding: 56px 16px;
       }
       .hero h1 {
-        font-size: 1.9rem;
+        font-size: 1.95rem;
       }
       .posts-grid {
         grid-template-columns: 1fr;
@@ -1032,7 +1050,7 @@
     </div>
   </header>
 
-  <!-- 2. Hero Section (Solid CHA Blue; ready for background image later) -->
+  <!-- 2. Hero Section (Walnut Street Bridge Background) -->
   <section class="hero">
     <div class="hero-inner">
       <h1>City of Chattanooga Updates</h1>
