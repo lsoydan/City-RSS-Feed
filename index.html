@@ -59,6 +59,7 @@
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-pill: 999px;
+      --nav-control-height: 38px;
     }
 
     * {
@@ -131,8 +132,10 @@
 
     .nav-search-form {
       display: flex;
+      align-items: stretch;
       flex: 1;
       max-width: 460px;
+      height: var(--nav-control-height);
       background: var(--pure-white);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -147,8 +150,9 @@
     .nav-search-input {
       flex: 1;
       min-width: 0;
+      height: 100%;
       border: none;
-      padding: 8px 14px;
+      padding: 0 14px;
       font-family: var(--font-body);
       font-size: 14px;
       color: var(--ink-primary);
@@ -162,11 +166,12 @@
     }
 
     .nav-search-btn {
+      height: 100%;
       background-color: var(--cha-blue);
       color: var(--pure-white);
       border: none;
       padding: 0 18px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
@@ -190,6 +195,7 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      height: var(--nav-control-height);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--bg-card);
@@ -224,23 +230,25 @@
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
+      height: 100%;
       border: none;
       background: transparent;
       font-family: var(--font-header);
       font-size: 14px;
       font-weight: 600;
       color: var(--ink-primary);
-      padding: 7px 30px 7px 33px;
+      padding: 0 30px 0 33px;
       cursor: pointer;
       outline: none;
-      line-height: 1.25;
+      line-height: 1;
     }
 
     .nav-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 18px;
+      height: var(--nav-control-height);
+      padding: 0 18px;
       border: 1.5px solid var(--cha-blue);
       border-radius: var(--radius-sm);
       background: var(--bg-card);
@@ -248,6 +256,7 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
+      line-height: 1;
       white-space: nowrap;
       transition: background 0.15s, color 0.15s;
     }
@@ -995,6 +1004,9 @@
     }
 
     @media (max-width: 640px) {
+      :root {
+        --nav-control-height: 36px;
+      }
       .navbar {
         padding: 12px 16px;
         gap: 12px;
@@ -1003,8 +1015,12 @@
         height: 34px;
       }
       .nav-btn {
-        padding: 7px 12px;
+        padding: 0 12px;
         font-size: 13px;
+      }
+      .lang-select {
+        font-size: 13px;
+        padding: 0 26px 0 30px;
       }
       .hero {
         min-height: 300px;
@@ -1225,7 +1241,6 @@
     };
 
     const ICONS = {
-      // Crisp vector mark of Chattanooga's Tree City Green leaf + Sky Blue river waves for small 36px avatars
       chaMark: `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
         <path d="M18 6C12.2 6 8.2 10.2 7.5 15.2H17.2V6.1C17.5 6 17.7 6 18 6Z" fill="#34CF59"/>
         <path d="M18.8 6.1V15.2H28.5C27.8 10.2 23.8 6 18.8 6.1Z" fill="#34CF59"/>
