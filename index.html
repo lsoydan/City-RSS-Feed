@@ -257,15 +257,19 @@
       color: var(--pure-white);
     }
 
-    /* 2. Hero Section with Walnut Street Bridge Photo + Solid CHA Blue Tint (No Gradients) */
+    /* 2. Hero Section — Vertically Taller with Walnut Street Bridge Photo + Solid CHA Blue Tint */
     .hero {
       background-color: var(--cha-blue);
       background-image: url('VisitChatt_WalnutStBridge16.jpg');
       background-size: cover;
-      background-position: center 48%;
+      background-position: center 52%;
       background-repeat: no-repeat;
       color: var(--pure-white);
-      padding: 88px 24px;
+      min-height: 440px;
+      padding: 150px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       position: relative;
     }
@@ -274,33 +278,33 @@
       content: "";
       position: absolute;
       inset: 0;
-      background-color: rgba(0, 67, 96, 0.52);
+      background-color: rgba(0, 67, 96, 0.48);
       z-index: 1;
     }
 
     .hero-inner {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
 
     .hero h1 {
-      font-size: 2.75rem;
+      font-size: 3rem;
       font-weight: 800;
       letter-spacing: -0.015em;
-      margin: 0 0 12px 0;
+      margin: 0 0 14px 0;
       color: var(--pure-white);
       line-height: 1.15;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
     }
 
     .hero p {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       color: var(--pure-white);
       margin: 0;
       font-weight: 500;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32);
     }
 
     /* Main Container */
@@ -384,8 +388,8 @@
     }
 
     .dept-avatar {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background-color: var(--cha-blue);
       color: var(--pure-white);
@@ -396,11 +400,9 @@
       flex-shrink: 0;
     }
 
-    .dept-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.14);
+    .dept-avatar svg {
+      width: 24px;
+      height: 24px;
       display: block;
     }
 
@@ -729,7 +731,7 @@
       font-size: 15px;
     }
 
-    /* 7. Footer (Solid CHA Blue) */
+    /* 7. Footer (Solid CHA Blue with Full-Size Legible Seal) */
     .site-footer {
       background-color: var(--cha-blue);
       color: var(--pure-white);
@@ -744,7 +746,21 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
     }
 
     .footer-inner strong {
@@ -948,6 +964,10 @@
         flex: 1 1 100%;
         max-width: 100%;
       }
+      .hero {
+        min-height: 360px;
+        padding: 110px 20px;
+      }
       .featured-card {
         grid-template-columns: 1fr;
       }
@@ -987,10 +1007,11 @@
         font-size: 13px;
       }
       .hero {
-        padding: 56px 16px;
+        min-height: 300px;
+        padding: 84px 16px;
       }
       .hero h1 {
-        font-size: 1.95rem;
+        font-size: 2.05rem;
       }
       .posts-grid {
         grid-template-columns: 1fr;
@@ -1088,12 +1109,15 @@
     </div>
   </main>
 
-  <!-- 7. Footer -->
+  <!-- 7. Footer (Full-Size Legible Seal) -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>
-        <strong>City of Chattanooga — Innovation Team (i-team)</strong><br>
-        Aggregating public updates, events, and resources for Chattanooga residents.
+      <div class="footer-brand">
+        <img src="cha_bdg_lgo_rgb_ful_pos.png" alt="City of Chattanooga Seal" class="footer-seal" onerror="this.style.display='none'">
+        <div>
+          <strong>City of Chattanooga — Innovation Team (i-team)</strong><br>
+          Aggregating public updates, events, and resources for Chattanooga residents.
+        </div>
       </div>
       <div class="footer-links">
         <a href="https://chattanooga.gov" target="_blank" rel="noopener">Chattanooga.gov</a>
@@ -1148,8 +1172,6 @@
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
-    const CITY_CARD_LOGO = "cha_bdg_lgo_rgb_ful_pos.png";
-
     const FEED_MAP = {
       "All News": "_KxzixUygzbdzu5KA",
       "Events": "UCma6BIDGdYc5ElW",
@@ -1203,7 +1225,16 @@
     };
 
     const ICONS = {
-      user: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`,
+      // Crisp vector mark of Chattanooga's Tree City Green leaf + Sky Blue river waves for small 36px avatars
+      chaMark: `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 6C12.2 6 8.2 10.2 7.5 15.2H17.2V6.1C17.5 6 17.7 6 18 6Z" fill="#34CF59"/>
+        <path d="M18.8 6.1V15.2H28.5C27.8 10.2 23.8 6 18.8 6.1Z" fill="#34CF59"/>
+        <path d="M8.5 11.5L17.2 14.5M27.5 11.5L18.8 14.5M10.5 8.5L17.2 11M25.5 8.5L18.8 11" stroke="#004360" stroke-width="1.3" stroke-linecap="round"/>
+        <rect x="4" y="16.2" width="28" height="3.6" rx="1" fill="#FFFFFF"/>
+        <path d="M7.5 22.2C10.5 20.8 13.5 23.6 16.5 22.2C19.5 20.8 22.5 23.6 25.5 22.2C26.8 21.6 27.8 21.8 28.5 22.1" stroke="#00D3EB" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M9.2 25.8C12 24.5 14.8 27.1 17.6 25.8C20.4 24.5 23.2 27.1 26 25.8" stroke="#00D3EB" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M12.5 29.2C14.8 28.2 17 30.1 19.3 29.2C21 28.5 22.4 28.9 23.5 29.3" stroke="#00D3EB" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
       pin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>`,
       calendar: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>`,
       clock: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>`,
@@ -1213,7 +1244,7 @@
     };
 
     function getAvatarInnerHtml() {
-      return `<img src="${CITY_CARD_LOGO}" alt="City of Chattanooga" onerror="this.parentElement.innerHTML = ICONS.user;">`;
+      return ICONS.chaMark;
     }
 
     // State
