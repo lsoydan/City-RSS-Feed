@@ -37,30 +37,37 @@ FEED_MAP = {
     "Wastewater": "DvnvLL2j92fAm7dz"
 }
 
+CODE_TO_CATEGORY = {
+    "GOV": "Local Government in Action",
+    "EVENT": "Events & Connecting",
+    "SAFE": "Community Safety",
+    "JOBS": "Advance Your Career",
+    "HELP": "Help When You Need It",
+    "FAM": "For Families, Kids & Teens",
+    "BUS": "Grow a Business",
+    "CEL": "Applause & Accolades",
+    "VOL": "Volunteer & Give Back",
+}
+
 DATA_FILE = "processed_city_feed.json"
 PROCESSED_LOG = "processed_city_guids.txt"
 
 # Initialize Gemini client (reads GEMINI_API_KEY from environment)
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-# 9 Card-Sorting Categories
-CategoryType = Literal[
-    "Local Government in Action",
-    "Events & Connecting",
-    "Community Safety",
-    "Advance Your Career",
-    "Help When You Need It",
-    "For Families, Kids & Teens",
-    "Grow a Business",
-    "Applause & Accolades",
-    "Volunteer & Give Back",
-]
-
+# Multi-label binary schema matching the classification instructions
 class PostClassification(BaseModel):
-    category: CategoryType = Field(
-        description="Exactly one of the 9 card-sorting categories."
-    )
+    GOV: Literal[0, 1] = Field(description="1 if Local Government in Action, else 0.")
+    EVENT: Literal[0, 1] = Field(description="1 if Events & Connecting, else 0.")
+    SAFE: Literal[0, 1] = Field(description="1 if Community Safety, else 0.")
+    JOBS: Literal[0, 1] = Field(description="1 if Advance Your Career, else 0.")
+    HELP: Literal[0, 1] = Field(description="1 if Help When You Need It, else 0.")
+    FAM: Literal[0, 1] = Field(description="1 if Families, Kids & Teens, else 0.")
+    BUS: Literal[0, 1] = Field(description="1 if Grow a Business, else 0.")
+    CEL: Literal[0, 1] = Field(description="1 if Applause & Accolades, else 0.")
+    VOL: Literal[0, 1] = Field(description="1 if Volunteer, else 0.")
     is_event: bool = Field(
+        default=False,
         description="True ONLY if advertising a future public gathering, meeting, festival, class, or cleanup."
     )
     location: Optional[str] = Field(
@@ -104,53 +111,45 @@ def clean_html_tags(text):
 
 def classify_post_with_gemini(description, dept_name):
     prompt = f"""
-    You are an editorial classifier for the City of Chattanooga resident portal.
-    Analyze the social media post below from '{dept_name}' and classify it into EXACTLY ONE of the 9 categories below based on our resident card-sorting rules:
+Social Media Post Classification Instructions
+Objective: Classify the social media post below from '{dept_name}' into one or more of nine categories based on its content, intended audience, and primary communicative purpose.
+Evaluate all nine categories and assign:
+- 1: The post meets the category's classification criteria.
+- 0: The post does not meet the category's classification criteria.
+A post may receive multiple classifications, but only when each category is independently supported by substantive content.
 
-    1. "Local Government in Action"
-       - Choose when: Council meetings, livestreams, policy/planning updates (e.g., Transportation Plan), funding announcements, general city announcements, and non-emergency city/service alerts.
-       - NOT here: Active emergencies (Community Safety), social events (Events & Connecting), or celebratory recognition (Applause & Accolades).
-       - Default tie-break: When a government post doesn't cleanly fit elsewhere, default to this category.
+Categories:
+1. GOV (Local Government in Action): Official government meetings, agendas, votes, planning, policies, budgets, grants, public works/maintenance, operations, election info. Do NOT assign GOV solely because a government agency published the post.
+2. EVENT (Events & Connecting): Social gatherings, festivals, concerts, fairs, markets, meetups, recreational classes, grand openings, open houses, community celebrations. Do NOT assign EVENT just because a date/location is mentioned.
+3. SAFE (Community Safety): Fires, shootings, collisions, police investigations, emergency responses, road closures/detours, utility/environmental hazards, emergency alerts, preventive safety education. Do NOT assign SAFE just for mentioning police/fire (recognition -> CEL).
+4. JOBS (Advance Your Career): Job openings, recruitment, job fairs, workforce training, credentials (CDL/CNA), apprenticeships, internships, resume/career coaching, job placement outcomes.
+5. HELP (Help When You Need It): Financial assistance, utility relief, SNAP/Medicaid/Medicare, food pantries, childcare subsidies, affordable healthcare, rental/housing/weatherization help, re-entry/legal aid, emergency relief.
+6. FAM (Families, Kids & Teens): Youth sports/camps/arts/STEM/tutoring, after-school/summer learning, teen leadership, parenting workshops, childcare enrollment/early learning, youth safety education. Do NOT assign FAM just because an event is "family-friendly".
+7. BUS (Grow a Business): Small business workshops, entrepreneurship classes, business grants/loans/capital, licensing/permitting/legal guidance, bookkeeping/marketing, entrepreneur mentorship, AI/tech training for business. Business spotlights -> CEL.
+8. CEL (Applause & Accolades): Awards, honors, graduations, retirements, milestones, employee/police/fire/teacher/volunteer recognition, business spotlights, holiday greetings, seasonal well wishes.
+9. VOL (Volunteer): Recruiting unpaid helpers for cleanups, litter removal, tree planting, community service days, volunteer orientations, unpaid mentoring/event staffing.
 
-    2. "Events & Connecting"
-       - Choose when: The main purpose is getting people to show up, attend, and connect at a community/social event (e.g., festivals, Senior BINGO, Mahjong).
-       - CAUTION: Do NOT use as a catch-all dumping ground.
-       - NOT here: Events aimed explicitly at kids/teens (For Families, Kids & Teens), job fairs (Advance Your Career), business classes (Grow a Business), or cleanups (Volunteer & Give Back).
+Tie-Breaking Rules:
+- Government vs. Safety: Active incidents/hazards -> SAFE; routine maintenance/planning -> GOV.
+- Events vs. Families: Specifically for kids/teens/parents -> FAM; general events welcoming families -> EVENT.
+- Events vs. Jobs: Job fairs/career workshops -> JOBS.
+- Events vs. Business: Business workshops/classes -> BUS.
+- Events vs. Volunteer: Unpaid labor/service -> VOL; social enjoyment -> EVENT.
+- Events vs. Recognition: Invitations to upcoming ceremonies -> EVENT; celebrating/thanking -> CEL.
+- Safety vs. Recognition: Recognizing police/fire -> CEL; incident reports -> SAFE.
+- Safety vs. Families: Active incidents involving kids/schools -> SAFE; youth safety education -> FAM.
+- Jobs vs. Business: Employment -> JOBS; entrepreneurship -> BUS.
+- Jobs vs. Help: Workforce training only -> JOBS; need-based assistance + training -> HELP=1 and JOBS=1.
+- Families vs. Help: Childcare enrollment/early ed -> FAM; childcare subsidies/financial aid -> HELP.
+- Business vs. Recognition: Business development -> BUS; business spotlights -> CEL.
+- Volunteer vs. Recognition: Recruiting volunteers -> VOL; thanking volunteers -> CEL.
+- Safety vs. Help: Emergency warnings -> SAFE; relief/assistance -> HELP.
 
-    3. "Community Safety"
-       - Choose when: Active incidents, police/fire responses, hazards, emergency alerts, road/safety closures, and safety tips affecting movement or safety right now.
-       - NOT here: Posts recognizing/congratulating firefighters or police (Applause & Accolades), or youth safety education programs (For Families, Kids & Teens).
-       - Tie-break: If a post is both an incident and an official city update, favor Community Safety when the incident leads the headline.
+Also extract event or job metadata (is_event, location, event_date, event_time, hours, salary) if explicitly mentioned.
 
-    4. "Advance Your Career"
-       - Choose when: Job openings ("Join our team"), hiring fairs, workforce/free job-training programs, or career opportunities.
-       - NOT here: General kids/family classes (For Families, Kids & Teens) or programs framed around starting/growing a business (Grow a Business).
-
-    5. "Help When You Need It"
-       - Choose when: Assistance programs, benefits enrollment, food, health/Medicare info, housing/homeowner help, utility/energy assistance (e.g., LIHEAP), or re-entry resources.
-       - Tie-break: Choose this when a post has an eligibility or "apply now" angle for a need-based program.
-
-    6. "For Families, Kids & Teens"
-       - Choose when: The intended audience is explicitly children, teens, or families (e.g., school-age programming, arts/sports registration, teen programs, parenting education).
-       - Tie-break: Kids-focused content wins over Events & Connecting when both apply. For youth safety content, incidents/hazards go to Community Safety while programs/education go here.
-
-    7. "Grow a Business"
-       - Choose when: Aimed at small business owners or founders—workshops, peer learning circles, funding/capital, or legal Q&A for businesses.
-       - Tie-break: A business-focused class goes here rather than Events & Connecting. Business spotlights/congratulations go to Applause & Accolades.
-
-    8. "Applause & Accolades"
-       - Choose when: The main purpose is to celebrate, thank, congratulate, or honor people, organizations, graduations, awards, recognition days, or business spotlights.
-       - Tie-break: Recognition of police/firefighters goes here (NOT Community Safety).
-
-    9. "Volunteer & Give Back"
-       - Choose when: Asking the public to volunteer, participate in cleanups/tree plantings, or give back to the community.
-       - NOT here: Paid job openings (Advance Your Career) or general social events (Events & Connecting).
-
-    Also extract event or job metadata (location, event_date, event_time, hours, salary) if explicitly mentioned in the post.
-
-    Post Text:
-    {description}
-    """
+Post Text:
+{description}
+"""
     for attempt in range(3):
         try:
             response = client.models.generate_content(
@@ -159,7 +158,7 @@ def classify_post_with_gemini(description, dept_name):
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=PostClassification,
-                    temperature=0.1,
+                    temperature=0.0,
                 ),
             )
             return json.loads(response.text)
@@ -173,17 +172,14 @@ def classify_post_with_gemini(description, dept_name):
                 break
 
     return {
-        "category": "Local Government in Action",
-        "is_event": False,
-        "location": None,
-        "event_date": None,
-        "event_time": None,
-        "hours": None,
-        "salary": None,
+        "GOV": 0, "EVENT": 0, "SAFE": 0, "JOBS": 0, "HELP": 0,
+        "FAM": 0, "BUS": 0, "CEL": 0, "VOL": 0,
+        "is_event": False, "location": None, "event_date": None,
+        "event_time": None, "hours": None, "salary": None,
     }
 
 def main():
-    print("Running City Feed pipeline with Gemini 4 (9 Card-Sorting Categories)...")
+    print("Running City Feed pipeline with Gemini 4 (Multi-Label 0/1 Schema)...")
     processed_guids = load_processed_guids()
     existing_feed = load_existing_feed()
     new_entries_found = False
@@ -214,6 +210,12 @@ def main():
 
             ai_result = classify_post_with_gemini(clean_description, dept_name)
 
+            labels = {code: int(ai_result.get(code, 0)) for code in CODE_TO_CATEGORY}
+            matched_categories = [
+                name for code, name in CODE_TO_CATEGORY.items() if labels[code] == 1
+            ]
+            primary_category = matched_categories[0] if matched_categories else "Uncategorized"
+
             authors_data = entry.get("authors", [])
             if not authors_data and entry.get("author"):
                 authors_data = [{"name": entry.get("author")}]
@@ -223,7 +225,9 @@ def main():
                 "image": image_url,
                 "content_text": clean_description,
                 "department": dept_name,
-                "category": ai_result.get("category", "Local Government in Action"),
+                "category": primary_category,
+                "categories": matched_categories,
+                "labels": labels,
                 "is_event": ai_result.get("is_event", False),
                 "location": ai_result.get("location"),
                 "event_date": ai_result.get("event_date"),
