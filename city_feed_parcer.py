@@ -1,11 +1,14 @@
 import os
 import json
 import re
+import time
 import feedparser
-from openai import OpenAI
+from pydantic import BaseModel, Field
+from typing import Literal, Optional
+from google import genai
+from google.genai import types
 
-# 1. Configuration: Add your department map
-# Note: feedparser uses the .xml endpoint, not the .json one your frontend used
+# 1. Configuration
 FEED_MAP = {
     "City of Chattanooga": "PdN33cuT336K8vmC",
     "Events": "UCma6BIDGdYc5ElW",
@@ -37,7 +40,32 @@ FEED_MAP = {
 DATA_FILE = "processed_city_feed.json"
 PROCESSED_LOG = "processed_city_guids.txt"
 
-client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+# Initialize Gemini client (automatically reads GEMINI_API_KEY from environment)
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+# Define structured schema aligned with your card-sorting categories & UI cards
+class PostClassification(BaseModel):
+    category: Literal["Events", "News", "Resources", "Jobs"] = Field(
+        description="Primary category based on card sorting rules."
+    )
+    is_event: bool = Field(
+        description="True ONLY if advertising a future public gathering, meeting, festival, or class."
+    )
+    location: Optional[str] = Field(
+        default=None, description="Venue or address if an Event or Job, otherwise null."
+    )
+    event_date: Optional[str] = Field(
+        default=None, description="Formatted date (e.g., 'Dec 14, 2026') if an Event, otherwise null."
+    )
+    event_time: Optional[str] = Field(
+        default=None, description="Time window (e.g., '10:00 AM - 2:00 PM') if an Event, otherwise null."
+    )
+    hours: Optional[str] = Field(
+        default=None, description="Schedule (e.g., 'Full-Time', 'Part-Time') if a Job, otherwise null."
+    )
+    salary: Optional[str] = Field(
+        default=None, description="Pay rate or salary range if a Job, otherwise null."
+    )
 
 def load_processed_guids():
     if os.path.exists(PROCESSED_LOG):
@@ -62,50 +90,68 @@ def clean_html_tags(text):
     clean = re.compile('<.*?>')
     return re.sub(clean, '', text).strip()
 
-# 2. Update the AI Prompt to look for public events
-def check_if_event(description):
+def classify_post_with_gemini(description, dept_name):
     prompt = f"""
-    You are an assistant for the City of Chattanooga. Analyze the following social media post text and determine if it is advertising a future event that is open to the public. 
-    
-    Rules:
-    - Set 'is_event' to true ONLY if there is a specific mention of a gathering, meeting, festival, class, or public occurrence with an implied or stated date/time.
-    - Set 'is_event' to false if it is just a general announcement, a recap of a past event, a job posting, or generic news.
+    You are an editorial classifier for the City of Chattanooga resident portal.
+    Analyze the social media post below from '{dept_name}' and classify it into exactly one category based on our card-sorting rules:
 
-    Description: {description}
+    - "Events": Upcoming public gatherings, festivals, workshops, classes, council/community meetings, or volunteer days with a future date/time. (Recaps of past events belong in "News".)
+    - "Jobs": Job openings, hiring announcements, career fairs, or internship postings.
+    - "Resources": Ongoing resident services, grants, utility/housing/health assistance, 311 service alerts, road closures, or public programs/guides.
+    - "News": General city announcements, press releases, project milestones, awards, and past event recaps.
 
-    Respond ONLY with a valid JSON object matching this schema:
-    {{
-      "is_event": boolean
-    }}
+    Also extract event or job metadata (location, event_date, event_time, hours, salary) if explicitly mentioned in the post.
+
+    Post Text:
+    {description}
     """
-    try:
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
-            response_format={"type": "json_object"},
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.1
-        )
-        return json.loads(response.choices[0].message.content)
-    except Exception as e:
-        return {"is_event": False}
+    for attempt in range(3):
+        try:
+            response = client.models.generate_content(
+                model="gemini-4-hydrogen",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=PostClassification,
+                    temperature=0.1,
+                ),
+            )
+            return json.loads(response.text)
+        except Exception as e:
+            if "503" in str(e) and attempt < 2:
+                wait = 5 * (attempt + 1)
+                print(f"Model busy (503). Retrying in {wait}s...")
+                time.sleep(wait)
+            else:
+                print(f"Gemini classification error: {e}")
+                break
+
+    return {
+        "category": "News",
+        "is_event": False,
+        "location": None,
+        "event_date": None,
+        "event_time": None,
+        "hours": None,
+        "salary": None,
+    }
 
 def main():
-    print("Running City Feed pipeline...")
+    print("Running City Feed pipeline with Gemini 4...")
     processed_guids = load_processed_guids()
     existing_feed = load_existing_feed()
     new_entries_found = False
-    
-    # 3. Loop through all departments
+
     for dept_name, feed_id in FEED_MAP.items():
         print(f"Processing feed: {dept_name}...")
         rss_url = f"https://rss.app/feeds/{feed_id}.xml"
         feed = feedparser.parse(rss_url)
-        
+
         for entry in reversed(feed.entries):
             guid = entry.get("id") or entry.get("link")
             if guid in processed_guids:
                 continue
-                
+
             summary_content = entry.get("summary", "") or entry.get("description", "")
             clean_description = clean_html_tags(summary_content)
             clean_description = re.sub(r'^\[.*?\]', '', clean_description).strip()
@@ -117,45 +163,4 @@ def main():
 
             image_url = None
             img_match = re.search(r'<img[^>]+src="([^">]+)"', summary_content)
-            if img_match:
-                image_url = img_match.group(1)
-
-            # Analyze the post
-            ai_decision = check_if_event(clean_description)
-            is_event = ai_decision.get("is_event", False)
-            
-            # Format authors array so the frontend doesn't break
-            authors_data = entry.get("authors", [])
-            if not authors_data and entry.get("author"):
-                authors_data = [{"name": entry.get("author")}]
-
-            new_post = {
-                "url": entry.get("link", ""),
-                "image": image_url,
-                "content_text": clean_description,
-                "department": dept_name,          # Hardcode the department name from our loop
-                "is_event": is_event,             # The AI's decision
-                "date_published": entry.get("published", entry.get("updated", "")),
-                "authors": authors_data 
-            }
-            
-            existing_feed.insert(0, new_post)
-            new_entries_found = True
-                
-            save_processed_guid(guid)
-            processed_guids.add(guid)
-
-    if new_entries_found:
-        # Sort the entire combined list by date (newest first) before saving
-        # Since RSS date formats can vary, we just rely on the order of addition, 
-        # but a robust pipeline might parse the datetime objects here.
-        
-        # Keep the master list manageable (e.g., top 300 posts across the city)
-        existing_feed = existing_feed[:300] 
-        with open(DATA_FILE, "w") as f:
-            json.dump(existing_feed, f, indent=2)
-            
-    print("City Feed pipeline complete.")
-
-if __name__ == "__main__":
-    main()
+            if img
