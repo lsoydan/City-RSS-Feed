@@ -264,4 +264,1599 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: none
+      border: none;
+      background: transparent;
+      color: var(--cha-blue);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.15s;
+    }
+
+    .nav-search-submit:hover {
+      background-color: #EBF2F5;
+    }
+
+    .nav-search-submit svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .lang-select-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: var(--nav-control-height);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .lang-select-wrapper:hover,
+    .lang-select-wrapper:focus-within {
+      border-color: var(--cha-blue);
+    }
+
+    .lang-globe-icon {
+      position: absolute;
+      left: 11px;
+      width: 16px;
+      height: 16px;
+      color: var(--ink-primary);
+      pointer-events: none;
+    }
+
+    .lang-chevron-icon {
+      position: absolute;
+      right: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--ink-primary);
+      pointer-events: none;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      height: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-header);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding: 0 30px 0 33px;
+      cursor: pointer;
+      outline: none;
+      line-height: 1;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--nav-control-height);
+      padding: 0 18px;
+      border: 1.5px solid var(--cha-blue);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--cha-blue);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: var(--cha-blue);
+      color: var(--pure-white);
+    }
+
+    /* 2. Hero Section */
+    .hero {
+      background-color: var(--cha-blue);
+      background-image: url('VisitChatt_WalnutStBridge16.jpg');
+      background-size: cover;
+      background-position: center 52%;
+      background-repeat: no-repeat;
+      color: var(--pure-white);
+      min-height: 440px;
+      padding: 150px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 67, 96, 0.48);
+      z-index: 1;
+    }
+
+    .hero-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px 0;
+      color: var(--pure-white);
+      line-height: 1.15;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--pure-white);
+      margin: 0;
+      font-weight: 500;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 68px 24px;
+    }
+
+    /* 3. Filter Bar (9 Category Pills + Department Dropdown) */
+    .filter-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .pill-btn {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--cha-blue);
+      color: var(--cha-blue);
+    }
+
+    .pill-btn.active {
+      background-color: var(--cha-blue);
+      color: var(--pure-white);
+      border-color: var(--cha-blue);
+    }
+
+    .dept-select {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      min-width: 225px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .dept-select:focus {
+      border-color: var(--cha-blue);
+    }
+
+    /* Shared Card Header / Badge / Meta / Footer Atoms */
+    .dept-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dept-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dept-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--cha-blue);
+      color: var(--pure-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .dept-avatar svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .dept-text {
+      min-width: 0;
+    }
+
+    .dept-name {
+      font-family: var(--font-accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .post-date {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    /* Category Badges — Chattanooga Brand Palette for All 9 Categories */
+    .category-badge {
+      background-color: var(--cha-blue);
+      color: var(--pure-white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .category-badge[data-cat="Local Government in Action"] {
+      background-color: var(--cha-blue);
+      color: var(--pure-white);
+    }
+
+    .category-badge[data-cat="Events & Connecting"] {
+      background-color: var(--bridge-blue);
+      color: var(--pure-white);
+    }
+
+    .category-badge[data-cat="Community Safety"] {
+      background-color: var(--choo-choo-red);
+      color: var(--pure-white);
+    }
+
+    .category-badge[data-cat="Advance Your Career"] {
+      background-color: var(--daylight-gold);
+      color: var(--industrial-black);
+    }
+
+    .category-badge[data-cat="Help When You Need It"] {
+      background-color: var(--cha-green);
+      color: var(--pure-white);
+    }
+
+    .category-badge[data-cat="For Families, Kids & Teens"] {
+      background-color: var(--sunset-orange);
+      color: var(--industrial-black);
+    }
+
+    .category-badge[data-cat="Grow a Business"] {
+      background-color: var(--stone-brown);
+      color: var(--pure-white);
+    }
+
+    .category-badge[data-cat="Applause & Accolades"] {
+      background-color: var(--stucco-yellow);
+      color: var(--industrial-black);
+      border: 1px solid #D9D68B;
+    }
+
+    .category-badge[data-cat="Volunteer & Give Back"] {
+      background-color: var(--tree-city-green);
+      color: var(--industrial-black);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-family: var(--font-accent);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--bridge-blue);
+      flex-shrink: 0;
+      transition: color 0.18s ease;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      transition: border-color 0.18s ease;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-header);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cha-blue);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .action-link:hover {
+      color: var(--bridge-blue);
+      text-decoration: underline;
+    }
+
+    .action-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* 4. Featured Post Card */
+    .featured-section {
+      margin-bottom: 32px;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(48, 44, 43, 0.05);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--card-hover-fill);
+      box-shadow: 0 10px 24px rgba(0, 67, 96, 0.1);
+    }
+
+    .featured-media {
+      background-color: #F1F5F9;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .featured-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 18px 0 10px 0;
+      line-height: 1.22;
+      color: var(--ink-primary);
+    }
+
+    .featured-excerpt {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* 5. 3-Column Post Grid */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      background-color: var(--card-hover-fill);
+      box-shadow: 0 10px 22px rgba(0, 67, 96, 0.1);
+    }
+
+    .card-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--pure-white);
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card-media-wrapper {
+      height: 196px;
+      background-color: #F1F5F9;
+      border-bottom: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: border-color 0.18s ease;
+    }
+
+    .card-media-wrapper.no-image {
+      display: none;
+    }
+
+    .card-media-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-card:hover .card-header {
+      background-color: var(--card-hover-fill);
+      border-bottom-color: var(--industrial-black);
+    }
+
+    .post-card:hover .card-media-wrapper {
+      border-bottom-color: var(--industrial-black);
+    }
+
+    .featured-card:hover .card-meta-row,
+    .featured-card:hover .card-actions,
+    .post-card:hover .card-meta-row,
+    .post-card:hover .card-actions {
+      border-top-color: var(--industrial-black);
+    }
+
+    .featured-card:hover .action-link,
+    .post-card:hover .action-link,
+    .featured-card:hover .meta-item,
+    .post-card:hover .meta-item,
+    .featured-card:hover .meta-item svg,
+    .post-card:hover .meta-item svg,
+    .featured-card:hover .post-date,
+    .post-card:hover .post-date,
+    .featured-card:hover .featured-excerpt,
+    .post-card:hover .card-excerpt {
+      color: var(--industrial-black);
+    }
+
+    .featured-card:hover .action-link:hover,
+    .post-card:hover .action-link:hover {
+      color: var(--industrial-black);
+      text-decoration: underline;
+    }
+
+    .card-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .card-excerpt {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    /* 6. Load More Button & Status */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .load-more-btn {
+      background-color: var(--cha-blue);
+      color: var(--pure-white);
+      border: none;
+      padding: 12px 46px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .load-more-btn:hover {
+      background-color: var(--bridge-blue);
+    }
+
+    .load-more-btn.hidden {
+      display: none;
+    }
+
+    #status-msg {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    /* 7. Footer */
+    .site-footer {
+      background-color: var(--cha-blue);
+      color: var(--pure-white);
+      padding: 40px 32px;
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .footer-inner strong {
+      font-family: var(--font-header);
+      font-size: 15px;
+      color: var(--pure-white);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-family: var(--font-header);
+      color: var(--sky-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--pure-white);
+      text-decoration: underline;
+    }
+
+    /* 8. Pop-up Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(48, 44, 43, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(48, 44, 43, 0.28);
+      animation: modalFadeIn 0.18s ease-out;
+    }
+
+    .modal-dialog.no-image {
+      grid-template-columns: 1fr;
+      max-width: 620px;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--pure-white);
+      color: var(--ink-primary);
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .modal-close:hover {
+      background-color: var(--cha-blue);
+      border-color: var(--cha-blue);
+      color: var(--pure-white);
+    }
+
+    .modal-media {
+      background-color: #F1F5F9;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 360px;
+      max-height: 88vh;
+    }
+
+    .modal-dialog.no-image .modal-media {
+      display: none;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-details {
+      padding: 28px 32px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      max-height: 88vh;
+    }
+
+    .modal-details .dept-header {
+      padding-right: 34px;
+    }
+
+    .modal-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 20px 0 14px 0;
+      color: var(--ink-primary);
+    }
+
+    .modal-body-text {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin: 0;
+      flex: 1;
+    }
+
+    .modal-body-text p {
+      margin: 0 0 14px 0;
+    }
+
+    .modal-body-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-details .card-meta-row {
+      margin-top: 20px;
+      padding-top: 14px;
+    }
+
+    .modal-details .card-actions {
+      margin-top: 22px;
+      padding-top: 16px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--cha-green);
+      color: var(--pure-white);
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-header);
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .navbar-top { padding: 12px 20px; }
+      .nav-search-drawer { padding: 16px 20px; }
+      .nav-search-drawer-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+      .nav-search-pill-form { max-width: 100%; }
+      .hero { min-height: 360px; padding: 110px 20px; }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-media { min-height: 240px; }
+      .posts-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal-dialog { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+      .modal-media { min-height: 220px; max-height: 300px; border-right: none; border-bottom: 1px solid var(--border-light); }
+      .modal-details { max-height: none; overflow-y: visible; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --nav-control-height: 36px; }
+      .navbar-top { padding: 12px 16px; gap: 8px; }
+      .nav-logo { height: 32px; }
+      .nav-actions { gap: 6px; }
+      .nav-btn { padding: 0 11px; font-size: 13px; }
+      .lang-select { font-size: 13px; padding: 0 24px 0 28px; }
+      .nav-search-prompt { font-size: 1.05rem; }
+      .hero { min-height: 300px; padding: 84px 16px; }
+      .hero h1 { font-size: 2.05rem; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .dept-select { width: 100%; }
+      .modal-backdrop { padding: 12px; }
+      .modal-details { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="google_translate_element"></div>
+
+  <!-- 1. Top Navigation with Right-Aligned Search Trigger & Expandable Search Drawer -->
+  <header
+    id="mainNavbar"
+    class="navbar"
+    onmouseenter="openSearchDrawer(false)"
+    onmouseleave="handleNavbarMouseLeave()"
+  >
+    <div class="navbar-top">
+      <a href="#" class="nav-brand" onclick="resetAllFilters(); return false;">
+        <img src="city-logo.jpg" alt="City of Chattanooga" class="nav-logo" onerror="this.onerror=null; this.src='logo.png';">
+      </a>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="searchToggleBtn"
+          class="nav-search-toggle"
+          aria-label="Toggle search bar"
+          aria-expanded="false"
+          aria-controls="navSearchDrawer"
+          onmouseenter="openSearchDrawer(true)"
+          onclick="toggleSearchDrawer()"
+        >
+          <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="lang-select-wrapper">
+          <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select id="langSelect" class="lang-select" aria-label="Select language" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <svg class="lang-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <a href="https://chattanooga.gov" target="_blank" rel="noopener" class="nav-btn">City website</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiqIRddsindAw5gyvsWw0bCnnbzBgxh0-rZzzk7JJ1WYTziQ/viewform?usp=sharing&ouid=103538615642769301622" target="_blank" rel="noopener" class="nav-btn">Help</a>
+      </div>
+    </div>
+
+    <div id="navSearchDrawer" class="nav-search-drawer">
+      <div class="nav-search-drawer-inner">
+        <span class="nav-search-prompt">What can we help you find today?</span>
+
+        <form class="nav-search-pill-form" onsubmit="handleSearchSubmit(event)">
+          <input
+            type="text"
+            id="searchBar"
+            class="nav-search-input"
+            placeholder="Example: Events, Parks, Jobs, Safety, 311..."
+            oninput="applyFilters()"
+          >
+          <button type="submit" class="nav-search-submit" aria-label="Submit search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>City of Chattanooga Updates</h1>
+      <p>Official news, public events, community resources, and job openings from across City departments.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    <!-- 3. 9 Card-Sorting Category Pills & Department Filter -->
+    <div class="filter-bar">
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="pill-btn active" data-category="All updates" onclick="selectCategory('All updates', this)">All updates</button>
+        <button type="button" class="pill-btn" data-category="Local Government in Action" onclick="selectCategory('Local Government in Action', this)">Local Government in Action</button>
+        <button type="button" class="pill-btn" data-category="Events & Connecting" onclick="selectCategory('Events & Connecting', this)">Events & Connecting</button>
+        <button type="button" class="pill-btn" data-category="Community Safety" onclick="selectCategory('Community Safety', this)">Community Safety</button>
+        <button type="button" class="pill-btn" data-category="Advance Your Career" onclick="selectCategory('Advance Your Career', this)">Advance Your Career</button>
+        <button type="button" class="pill-btn" data-category="Help When You Need It" onclick="selectCategory('Help When You Need It', this)">Help When You Need It</button>
+        <button type="button" class="pill-btn" data-category="For Families, Kids & Teens" onclick="selectCategory('For Families, Kids & Teens', this)">For Families, Kids & Teens</button>
+        <button type="button" class="pill-btn" data-category="Grow a Business" onclick="selectCategory('Grow a Business', this)">Grow a Business</button>
+        <button type="button" class="pill-btn" data-category="Applause & Accolades" onclick="selectCategory('Applause & Accolades', this)">Applause & Accolades</button>
+        <button type="button" class="pill-btn" data-category="Volunteer & Give Back" onclick="selectCategory('Volunteer & Give Back', this)">Volunteer & Give Back</button>
+      </div>
+
+      <select id="deptFilter" class="dept-select" onchange="handleDeptChange()">
+        <option value="All departments">All departments</option>
+      </select>
+    </div>
+
+    <div id="status-msg">Loading City of Chattanooga updates...</div>
+
+    <!-- 4. Featured Post Container -->
+    <section id="featured-container" class="featured-section"></section>
+
+    <!-- 5. 3-Column Post Grid -->
+    <section id="posts-grid" class="posts-grid"></section>
+
+    <!-- 6. Load More Button -->
+    <div class="load-more-wrap">
+      <button type="button" id="loadMoreBtn" class="load-more-btn hidden" onclick="loadMorePosts()">Load More</button>
+    </div>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="cha_bdg_lgo_rgb_ful_pos.png" alt="City of Chattanooga Seal" class="footer-seal" onerror="this.style.display='none'">
+        <div>
+          <strong>City of Chattanooga — Innovation Team (i-team)</strong><br>
+          Aggregating public updates, events, and resources for Chattanooga residents.
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://chattanooga.gov" target="_blank" rel="noopener">Chattanooga.gov</a>
+        <a href="https://chattanooga.gov/311" target="_blank" rel="noopener">Chattanooga 311</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiqIRddsindAw5gyvsWw0bCnnbzBgxh0-rZzzk7JJ1WYTziQ/viewform?usp=sharing&ouid=103538615642769301622" target="_blank" rel="noopener">Share Feedback / Survey</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. Full-Detail Post Modal -->
+  <div id="postModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
+    <div id="modalDialog" class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close post details" onclick="closePostModal()">&times;</button>
+
+      <div id="modalMedia" class="modal-media"></div>
+
+      <div class="modal-details">
+        <div>
+          <div class="dept-header">
+            <div class="dept-info">
+              <div class="dept-avatar" id="modalAvatar"></div>
+              <div class="dept-text">
+                <span class="dept-name" id="modalDept"></span>
+                <span class="post-date" id="modalDate"></span>
+              </div>
+            </div>
+            <span class="category-badge" id="modalCategory"></span>
+          </div>
+
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-body-text" id="modalBody"></div>
+          <div id="modalMeta"></div>
+        </div>
+
+        <div id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyToast" class="toast">Link copied to clipboard</div>
+
+  <!-- Google Translate Scripts -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,es',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    const DEPARTMENT_LIST = [
+      "City of Chattanooga", "Mayor's Updates", "311", "Arts, Culture, & Creative Economy",
+      "City Council", "Community Development", "Early Learning", "Family Justice Center",
+      "Fire", "Library", "Mayor's Council for Women", "Mayor's Council on Disability",
+      "Mayor's Council on Livability and Aging", "Mayor's Youth Council", "National Park City",
+      "Office of Community Health", "Office of Family Empowerment", "Outdoor Chattanooga",
+      "Parks & Outdoors", "Police", "Public Works", "Regional Planning Agency", "Wastewater"
+    ];
+
+    const VALID_CATEGORIES = new Set([
+      "Local Government in Action",
+      "Events & Connecting",
+      "Community Safety",
+      "Advance Your Career",
+      "Help When You Need It",
+      "For Families, Kids & Teens",
+      "Grow a Business",
+      "Applause & Accolades",
+      "Volunteer & Give Back"
+    ]);
+
+    // Backwards-compatibility mapping for older JSON entries
+    const LEGACY_CATEGORY_MAP = {
+      "News": "Local Government in Action",
+      "Events": "Events & Connecting",
+      "Jobs": "Advance Your Career",
+      "Resources": "Help When You Need It"
+    };
+
+    const NAME_CLEANUP = {
+      "Chattanooga Office of Arts, Culture & Creative Economy": "Arts, Culture, & Creative Economy",
+      "Chattanooga Parks and Outdoors": "Parks & Outdoors",
+      "City of Chattanooga - Government": "City of Chattanooga",
+      "The City of Chattanooga Department of Early Learning": "Early Learning"
+    };
+
+    const ICONS = {
+      chaMark: `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 6C12.2 6 8.2 10.2 7.5 15.2H17.2V6.1C17.5 6 17.7 6 18 6Z" fill="#34CF59"/>
+        <path d="M18.8 6.1V15.2H28.5C27.8 10.2 23.8 6 18.8 6.1Z" fill="#34CF59"/>
+        <path d="M8.5 11.5L17.2 14.5M27.5 11.5L18.8 14.5M10.5 8.5L17.2 11M25.5 8.5L18.8 11" stroke="#004360" stroke-width="1.3" stroke-linecap="round"/>
+        <rect x="4" y="16.2" width="28" height="3.6" rx="1" fill="#FFFFFF"/>
+        <path d="M7.5 22.2C10.5 20.8 13.5 23.6 16.5 22.2C19.5 20.8 22.5 23.6 25.5 22.2C26.8 21.6 27.8 21.8 28.5 22.1" stroke="#00D3EB" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M9.2 25.8C12 24.5 14.8 27.1 17.6 25.8C20.4 24.5 23.2 27.1 26 25.8" stroke="#00D3EB" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M12.5 29.2C14.8 28.2 17 30.1 19.3 29.2C21 28.5 22.4 28.9 23.5 29.3" stroke="#00D3EB" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      pin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>`,
+      calendar: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>`,
+      salary: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
+      link: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>`
+    };
+
+    function getAvatarInnerHtml() {
+      return ICONS.chaMark;
+    }
+
+    // State
+    let activeCategory = "All updates";
+    let activeDepartment = "All departments";
+    let allLoadedPosts = [];
+    let filteredPosts = [];
+    let renderedPostsById = new Map();
+    let visibleGridCount = 12;
+    const PAGE_SIZE = 12;
+    let searchPinnedOpen = false;
+
+    function setSearchDrawerState(isOpen, shouldFocus = false) {
+      const navbar = document.getElementById('mainNavbar');
+      const toggleBtn = document.getElementById('searchToggleBtn');
+      navbar.classList.toggle('search-expanded', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen && shouldFocus) {
+        setTimeout(() => document.getElementById('searchBar').focus(), 20);
+      }
+    }
+
+    function openSearchDrawer(fromTrigger = false) {
+      if (fromTrigger) setSearchDrawerState(true, true);
+    }
+
+    function toggleSearchDrawer() {
+      const navbar = document.getElementById('mainNavbar');
+      const willOpen = !navbar.classList.contains('search-expanded');
+      searchPinnedOpen = willOpen;
+      if (!willOpen) document.getElementById('searchBar').blur();
+      setSearchDrawerState(willOpen, willOpen);
+    }
+
+    function handleNavbarMouseLeave() {
+      const input = document.getElementById('searchBar');
+      if (!searchPinnedOpen && document.activeElement !== input && !input.value.trim()) {
+        setSearchDrawerState(false, false);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const navbar = document.getElementById('mainNavbar');
+      const input = document.getElementById('searchBar');
+      if (navbar.classList.contains('search-expanded') && !navbar.contains(e.target) && !input.value.trim()) {
+        searchPinnedOpen = false;
+        setSearchDrawerState(false, false);
+      }
+    });
+
+    function changeLanguage(langCode) {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = langCode;
+        combo.dispatchEvent(new Event('change'));
+      }
+    }
+
+    function initDepartmentDropdown() {
+      const select = document.getElementById('deptFilter');
+      DEPARTMENT_LIST.forEach(dept => {
+        const opt = document.createElement('option');
+        opt.value = dept;
+        opt.textContent = dept;
+        select.appendChild(opt);
+      });
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      applyFilters();
+    }
+
+    function selectCategory(category, btnEl) {
+      activeCategory = category;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      visibleGridCount = PAGE_SIZE;
+      applyFilters();
+    }
+
+    function handleDeptChange() {
+      activeDepartment = document.getElementById('deptFilter').value;
+      visibleGridCount = PAGE_SIZE;
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      activeCategory = "All updates";
+      activeDepartment = "All departments";
+      document.getElementById('searchBar').value = "";
+      document.getElementById('deptFilter').value = "All departments";
+      searchPinnedOpen = false;
+      setSearchDrawerState(false, false);
+      document.querySelectorAll('.pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.category === "All updates");
+      });
+      visibleGridCount = PAGE_SIZE;
+      applyFilters();
+    }
+
+    function normalizeDepartment(post, fallbackDept = "City of Chattanooga") {
+      let raw = post.department || (post.authors && post.authors[0] && post.authors[0].name) || fallbackDept;
+      raw = String(raw).trim();
+      if (NAME_CLEANUP[raw]) return NAME_CLEANUP[raw];
+
+      const normRaw = raw.toLowerCase().replace(/ and /g, " & ");
+      const matched = DEPARTMENT_LIST.find(d => normRaw.includes(d.toLowerCase().replace(/ and /g, " & ")));
+      return matched || raw;
+    }
+
+    function extractImage(post) {
+      let imageSrc = post.image || post.thumbnail || "";
+      if (!imageSrc && post.attachments && post.attachments[0]) {
+        imageSrc = post.attachments[0].url;
+      }
+      return imageSrc;
+    }
+
+    function parsePostCopy(post, category) {
+      let text = (post.content_text || "").trim();
+
+      const boilerplate = "Our mission is to work together to build a safe, vibrant, and sustainable city for all Chattanoogans. To do that, it takes a team of skilled and passionate individuals. So, if you’d like to call Chattanooga home – or maybe you already do! – and want to further your career through meaningful work that makes a true impact where you live, we’d love to talk to you.";
+      const idx = text.indexOf(boilerplate);
+      if (idx !== -1) {
+        text = text.substring(idx + boilerplate.length).trim();
+      }
+
+      let headline = (post.title || "").trim();
+      let body = text;
+
+      if (!headline && text) {
+        const firstBreak = text.search(/[.!?\n]/);
+        if (firstBreak > 15 && firstBreak < 110) {
+          headline = text.substring(0, firstBreak + 1).trim();
+          body = text.substring(firstBreak + 1).trim();
+        } else {
+          headline = text.length > 75 ? text.substring(0, 75).trim() + "..." : text;
+        }
+      }
+
+      if (!headline) {
+        headline = category === "Events & Connecting" ? "Community Event" : category === "Advance Your Career" ? "City Career Opportunity" : "City of Chattanooga Update";
+      }
+
+      return { headline, body, fullText: text };
+    }
+
+    function extractMetadata(post, category, text) {
+      const isEventLike = post.is_event === true || category === "Events & Connecting" || category === "Volunteer & Give Back";
+      if (category === "Advance Your Career") {
+        const salaryMatch = text.match(/(\$[\d,]+(?:\.\d{2})?(?:\s*-\s*\$[\d,]+(?:\.\d{2})?)?(?:\s*\/?\s*(?:hr|hour|yr|year|annually))?)/i);
+        const hoursMatch = text.match(/\b(Full[- ]Time|Part[- ]Time|Seasonal|Temporary)\b/i);
+        if (post.salary || post.hours || salaryMatch || hoursMatch) {
+          return {
+            type: "Jobs",
+            location: post.location || "Chattanooga, TN",
+            hours: post.hours || (hoursMatch ? hoursMatch[1] : "Full-Time"),
+            salary: post.salary || (salaryMatch ? salaryMatch[1] : "See posting")
+          };
+        }
+      }
+
+      if (isEventLike && (post.event_date || post.event_time || post.location || post.is_event === true)) {
+        const locMatch = text.match(/(?:Location|Where|📍)\s*:\s*([^\n|•]+)/i);
+        const dateMatch = text.match(/(?:Date|When|📅)\s*:\s*([^\n|•]+)/i) || text.match(/\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:,\s*\d{4})?)\b/i);
+        const timeMatch = text.match(/(?:Time|⏰)\s*:\s*([^\n|•]+)/i) || text.match(/\b(\d{1,2}(?::\d{2})?\s*(?:AM|PM)(?:\s*-\s*\d{1,2}(?::\d{2})?\s*(?:AM|PM))?)\b/i);
+
+        return {
+          type: "Events",
+          location: post.location || (locMatch ? locMatch[1].trim() : "Chattanooga, TN"),
+          date: post.event_date || (dateMatch ? dateMatch[1].trim() : "Upcoming"),
+          time: post.event_time || (timeMatch ? timeMatch[1].trim() : "See post details")
+        };
+      }
+
+      return null;
+    }
+
+    function normalizeCategory(rawPost, dept) {
+      const cat = rawPost.category;
+      if (cat && VALID_CATEGORIES.has(cat)) return cat;
+      if (cat && LEGACY_CATEGORY_MAP[cat]) return LEGACY_CATEGORY_MAP[cat];
+      if (rawPost.is_event === true) return "Events & Connecting";
+      if (dept === "City Job Postings") return "Advance Your Career";
+      if (dept === "Police" || dept === "Fire") return "Community Safety";
+      return "Local Government in Action";
+    }
+
+    function normalizePost(rawPost, index = 0) {
+      const dept = normalizeDepartment(rawPost, "City of Chattanooga");
+      const category = normalizeCategory(rawPost, dept);
+      const rawCategories = Array.isArray(rawPost.categories) && rawPost.categories.length > 0
+        ? rawPost.categories.filter(c => VALID_CATEGORIES.has(c))
+        : [];
+      const categories = rawCategories.length > 0 ? rawCategories : [category];
+
+      const { headline, body, fullText } = parsePostCopy(rawPost, categories[0]);
+      const meta = extractMetadata(rawPost, categories[0], rawPost.content_text || "");
+
+      let formattedDate = "";
+      if (rawPost.date_published) {
+        const d = new Date(rawPost.date_published);
+        if (!isNaN(d)) {
+          formattedDate = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+      }
+
+      return {
+        id: `post-${index}-${Math.random().toString(36).slice(2, 8)}`,
+        url: rawPost.url || "#",
+        image: extractImage(rawPost),
+        department: dept === "City Job Postings" ? "City of Chattanooga" : dept,
+        category: categories[0],
+        categories,
+        headline,
+        body: body || fullText,
+        fullText,
+        dateRaw: rawPost.date_published || "",
+        dateFormatted: formattedDate,
+        meta
+      };
+    }
+
+    async function loadFeedFromBackendJson() {
+      const statusEl = document.getElementById('status-msg');
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Loading City of Chattanooga updates...';
+
+      try {
+        const res = await fetch('./processed_city_feed.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.items || []);
+
+        const seen = new Set();
+        allLoadedPosts = items
+          .map((p, i) => normalizePost(p, i))
+          .filter(item => {
+            if (!item.url || item.url === "#") return true;
+            if (seen.has(item.url)) return false;
+            seen.add(item.url);
+            return true;
+          })
+          .sort((a, b) => new Date(b.dateRaw || 0) - new Date(a.dateRaw || 0));
+
+        renderedPostsById.clear();
+        allLoadedPosts.forEach(p => renderedPostsById.set(p.id, p));
+
+        visibleGridCount = PAGE_SIZE;
+        applyFilters();
+      } catch (err) {
+        console.error("Failed to load processed_city_feed.json:", err);
+        statusEl.textContent = 'Unable to load processed_city_feed.json. Make sure your local server is running (python3 -m http.server 8000).';
+      }
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchBar').value.trim().toLowerCase();
+
+      filteredPosts = allLoadedPosts.filter(post => {
+        if (activeCategory !== "All updates" && !post.categories.includes(activeCategory)) {
+          return false;
+        }
+        if (activeDepartment !== "All departments" && post.department !== activeDepartment) {
+          return false;
+        }
+        if (query) {
+          const haystack = `${post.headline} ${post.fullText} ${post.department} ${post.categories.join(" ")}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      renderFeed();
+    }
+
+    function buildMetaHtml(meta) {
+      if (!meta) return '';
+      if (meta.type === "Events") {
+        return `
+          <div class="card-meta-row">
+            <span class="meta-item">${ICONS.pin} <span>${escapeHtml(meta.location)}</span></span>
+            <span class="meta-item">${ICONS.calendar} <span>${escapeHtml(meta.date)}</span></span>
+            <span class="meta-item">${ICONS.clock} <span>${escapeHtml(meta.time)}</span></span>
+          </div>`;
+      }
+      if (meta.type === "Jobs") {
+        return `
+          <div class="card-meta-row">
+            <span class="meta-item">${ICONS.pin} <span>${escapeHtml(meta.location)}</span></span>
+            <span class="meta-item">${ICONS.clock} <span>${escapeHtml(meta.hours)}</span></span>
+            <span class="meta-item">${ICONS.salary} <span>${escapeHtml(meta.salary)}</span></span>
+          </div>`;
+      }
+      return '';
+    }
+
+    function buildActionsHtml(url) {
+      const safeUrl = escapeHtml(url);
+      return `
+        <div class="card-actions" onclick="event.stopPropagation()">
+          <a href="${safeUrl}" target="_blank" rel="noopener" class="action-link">
+            ${ICONS.facebook} <span>Read on facebook</span>
+          </a>
+          <button type="button" class="action-link" onclick="copyPostLink('${safeUrl}')">
+            ${ICONS.link} <span>Copy link</span>
+          </button>
+        </div>`;
+    }
+
+    function renderFeed() {
+      const statusEl = document.getElementById('status-msg');
+      const featuredEl = document.getElementById('featured-container');
+      const gridEl = document.getElementById('posts-grid');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      featuredEl.innerHTML = '';
+      gridEl.innerHTML = '';
+
+      if (filteredPosts.length === 0) {
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'No updates match your current filters.';
+        loadMoreBtn.classList.add('hidden');
+        return;
+      }
+
+      statusEl.style.display = 'none';
+
+      let featuredIdx = filteredPosts.findIndex(p => p.image);
+      if (featuredIdx === -1) featuredIdx = 0;
+      const featuredPost = filteredPosts[featuredIdx];
+      const remainingPosts = filteredPosts.filter((_, idx) => idx !== featuredIdx);
+
+      const featuredExcerpt = featuredPost.body.length > 260
+        ? featuredPost.body.substring(0, 260).trim() + "..."
+        : featuredPost.body;
+
+      featuredEl.innerHTML = `
+        <article class="featured-card" onclick="openPostModal('${featuredPost.id}')">
+          <div class="featured-media">
+            ${featuredPost.image ? `<img src="${escapeHtml(featuredPost.image)}" alt="${escapeHtml(featuredPost.headline)}" onerror="this.remove()">` : ''}
+          </div>
+          <div class="featured-body">
+            <div>
+              <div class="dept-header">
+                <div class="dept-info">
+                  <div class="dept-avatar">${getAvatarInnerHtml()}</div>
+                  <div class="dept-text">
+                    <span class="dept-name">${escapeHtml(featuredPost.department)}</span>
+                    <span class="post-date">${escapeHtml(featuredPost.dateFormatted)}</span>
+                  </div>
+                </div>
+                <span class="category-badge" data-cat="${escapeHtml(featuredPost.category)}" title="${escapeHtml(featuredPost.category)}">${escapeHtml(featuredPost.category)}</span>
+              </div>
+
+              <h2 class="featured-title">${escapeHtml(featuredPost.headline)}</h2>
+              <p class="featured-excerpt">${escapeHtml(featuredExcerpt)}</p>
+              ${buildMetaHtml(featuredPost.meta)}
+            </div>
+            ${buildActionsHtml(featuredPost.url)}
+          </div>
+        </article>
+      `;
+
+      const slice = remainingPosts.slice(0, visibleGridCount);
+      gridEl.innerHTML = slice.map(post => {
+        const excerpt = post.body.length > 165
+          ? post.body.substring(0, 165).trim() + "..."
+          : post.body;
+
+        return `
+          <article class="post-card" onclick="openPostModal('${post.id}')">
+            <div class="card-header">
+              <div class="dept-info">
+                <div class="dept-avatar">${getAvatarInnerHtml()}</div>
+                <div class="dept-text">
+                  <span class="dept-name">${escapeHtml(post.department)}</span>
+                  <span class="post-date">${escapeHtml(post.dateFormatted)}</span>
+                </div>
+              </div>
+              <span class="category-badge" data-cat="${escapeHtml(post.category)}" title="${escapeHtml(post.category)}">${escapeHtml(post.category)}</span>
+            </div>
+
+            <div class="card-media-wrapper ${post.image ? '' : 'no-image'}">
+              ${post.image ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.headline)}" onerror="this.parentElement.classList.add('no-image'); this.remove();">` : ''}
+            </div>
+
+            <div class="card-content">
+              <h3 class="card-title">${escapeHtml(post.headline)}</h3>
+              <p class="card-excerpt">${escapeHtml(excerpt)}</p>
+              ${buildMetaHtml(post.meta)}
+              ${buildActionsHtml(post.url)}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (remainingPosts.length > visibleGridCount) {
+        loadMoreBtn.classList.remove('hidden');
+      } else {
+        loadMoreBtn.classList.add('hidden');
+      }
+    }
+
+    function loadMorePosts() {
+      visibleGridCount += PAGE_SIZE;
+      renderFeed();
+    }
+
+    function formatParagraphs(text) {
+      if (!text) return '';
+      return text
+        .split(/\n+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => `<p>${escapeHtml(line)}</p>`)
+        .join('');
+    }
+
+    function openPostModal(postId) {
+      const post = renderedPostsById.get(postId);
+      if (!post) return;
+
+      const modal = document.getElementById('postModal');
+      const dialog = document.getElementById('modalDialog');
+      const mediaEl = document.getElementById('modalMedia');
+      const catBadge = document.getElementById('modalCategory');
+
+      document.getElementById('modalAvatar').innerHTML = getAvatarInnerHtml();
+      document.getElementById('modalDept').textContent = post.department;
+      document.getElementById('modalDate').textContent = post.dateFormatted;
+      catBadge.textContent = post.category;
+      catBadge.setAttribute('data-cat', post.category);
+      catBadge.setAttribute('title', post.category);
+      document.getElementById('modalTitle').textContent = post.headline;
+
+      const fullContent = post.body && post.body !== post.headline ? post.body : post.fullText;
+      document.getElementById('modalBody').innerHTML = formatParagraphs(fullContent);
+      document.getElementById('modalMeta').innerHTML = buildMetaHtml(post.meta);
+      document.getElementById('modalActions').innerHTML = buildActionsHtml(post.url);
+
+      if (post.image) {
+        dialog.classList.remove('no-image');
+        mediaEl.innerHTML = `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.headline)}" onerror="document.getElementById('modalDialog').classList.add('no-image'); this.remove();">`;
+      } else {
+        dialog.classList.add('no-image');
+        mediaEl.innerHTML = '';
+      }
+
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closePostModal() {
+      const modal = document.getElementById('postModal');
+      modal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'postModal') closePostModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('postModal').classList.contains('open')) {
+          closePostModal();
+        } else if (document.getElementById('mainNavbar').classList.contains('search-expanded')) {
+          searchPinnedOpen = false;
+          setSearchDrawerState(false, false);
+        }
+      }
+    });
+
+    function copyPostLink(url) {
+      if (!url || url === "#") return;
+      navigator.clipboard.writeText(url).then(() => {
+        const toast = document.getElementById('copyToast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Initialize
+    initDepartmentDropdown();
+    loadFeedFromBackendJson();
+  </script>
+</body>
+
+</html>
