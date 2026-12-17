@@ -141,7 +141,6 @@
       flex-shrink: 0;
     }
 
-    /* Search Icon Toggle Button (Matches Chattanooga.gov reference) */
     .nav-search-toggle {
       display: inline-flex;
       align-items: center;
@@ -182,7 +181,6 @@
       display: block;
     }
 
-    /* Expandable Full-Width Search Drawer Underneath Navbar */
     .nav-search-drawer {
       display: none;
       background: var(--pure-white);
@@ -284,7 +282,6 @@
       height: 18px;
     }
 
-    /* Language Dropdown with Globe + Chevron */
     .lang-select-wrapper {
       position: relative;
       display: inline-flex;
@@ -360,7 +357,7 @@
       color: var(--pure-white);
     }
 
-    /* 2. Hero Section — Vertically Taller with Walnut Street Bridge Photo + Solid CHA Blue Tint */
+    /* 2. Hero Section */
     .hero {
       background-color: var(--cha-blue);
       background-image: url('VisitChatt_WalnutStBridge16.jpg');
@@ -417,10 +414,10 @@
       padding: 32px 24px 68px 24px;
     }
 
-    /* 3. Filter Bar (Category Pills + Department Dropdown) */
+    /* 3. Filter Bar (9 Category Pills + Department Dropdown) */
     .filter-bar {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
@@ -430,20 +427,23 @@
     .category-pills {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
     }
 
     .pill-btn {
-      padding: 8px 20px;
+      padding: 7px 15px;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--ink-primary);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .pill-btn:hover {
@@ -531,36 +531,65 @@
       display: block;
     }
 
-    /* Category Badges using Chattanooga Brand Palette */
+    /* Category Badges — Chattanooga Brand Palette for All 9 Categories */
     .category-badge {
       background-color: var(--cha-blue);
       color: var(--pure-white);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 4px 12px;
+      letter-spacing: 0.015em;
+      padding: 4px 10px;
       border-radius: var(--radius-sm);
       white-space: nowrap;
       flex-shrink: 0;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .category-badge[data-cat="Events"] {
+    .category-badge[data-cat="Local Government in Action"] {
+      background-color: var(--cha-blue);
+      color: var(--pure-white);
+    }
+
+    .category-badge[data-cat="Events & Connecting"] {
       background-color: var(--bridge-blue);
       color: var(--pure-white);
     }
 
-    .category-badge[data-cat="News"] {
-      background-color: var(--cha-blue);
+    .category-badge[data-cat="Community Safety"] {
+      background-color: var(--choo-choo-red);
       color: var(--pure-white);
     }
 
-    .category-badge[data-cat="Resources"] {
+    .category-badge[data-cat="Advance Your Career"] {
+      background-color: var(--daylight-gold);
+      color: var(--industrial-black);
+    }
+
+    .category-badge[data-cat="Help When You Need It"] {
       background-color: var(--cha-green);
       color: var(--pure-white);
     }
 
-    .category-badge[data-cat="Jobs"] {
-      background-color: var(--daylight-gold);
+    .category-badge[data-cat="For Families, Kids & Teens"] {
+      background-color: var(--sunset-orange);
+      color: var(--industrial-black);
+    }
+
+    .category-badge[data-cat="Grow a Business"] {
+      background-color: var(--stone-brown);
+      color: var(--pure-white);
+    }
+
+    .category-badge[data-cat="Applause & Accolades"] {
+      background-color: var(--stucco-yellow);
+      color: var(--industrial-black);
+      border: 1px solid #D9D68B;
+    }
+
+    .category-badge[data-cat="Volunteer & Give Back"] {
+      background-color: var(--tree-city-green);
       color: var(--industrial-black);
     }
 
@@ -629,7 +658,7 @@
       flex-shrink: 0;
     }
 
-    /* 4. Featured Post Card (Top Split Card) */
+    /* 4. Featured Post Card */
     .featured-section {
       margin-bottom: 32px;
     }
@@ -688,7 +717,7 @@
       line-height: 1.6;
     }
 
-    /* 5. 3-Column Post Grid (Banner on top, Image directly below) */
+    /* 5. 3-Column Post Grid */
     .posts-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -742,7 +771,6 @@
       display: block;
     }
 
-    /* Accessible High-Contrast Hover States for Card Dividers & Typography (No Outer Stroke) */
     .post-card:hover .card-header {
       background-color: var(--card-hover-fill);
       border-bottom-color: var(--industrial-black);
@@ -834,7 +862,7 @@
       font-size: 15px;
     }
 
-    /* 7. Footer (Solid CHA Blue with Full-Size Legible Seal) */
+    /* 7. Footer */
     .site-footer {
       background-color: var(--cha-blue);
       color: var(--pure-white);
@@ -1031,7 +1059,7 @@
       padding-top: 16px;
     }
 
-    /* Toast Notification for Copy Link */
+    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1058,94 +1086,33 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 960px) {
-      .navbar-top {
-        padding: 12px 20px;
-      }
-      .nav-search-drawer {
-        padding: 16px 20px;
-      }
-      .nav-search-drawer-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-      .nav-search-pill-form {
-        max-width: 100%;
-      }
-      .hero {
-        min-height: 360px;
-        padding: 110px 20px;
-      }
-      .featured-card {
-        grid-template-columns: 1fr;
-      }
-      .featured-media {
-        min-height: 240px;
-      }
-      .posts-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .modal-dialog {
-        grid-template-columns: 1fr;
-        max-height: 90vh;
-        overflow-y: auto;
-      }
-      .modal-media {
-        min-height: 220px;
-        max-height: 300px;
-        border-right: none;
-        border-bottom: 1px solid var(--border-light);
-      }
-      .modal-details {
-        max-height: none;
-        overflow-y: visible;
-      }
+      .navbar-top { padding: 12px 20px; }
+      .nav-search-drawer { padding: 16px 20px; }
+      .nav-search-drawer-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+      .nav-search-pill-form { max-width: 100%; }
+      .hero { min-height: 360px; padding: 110px 20px; }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-media { min-height: 240px; }
+      .posts-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal-dialog { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+      .modal-media { min-height: 220px; max-height: 300px; border-right: none; border-bottom: 1px solid var(--border-light); }
+      .modal-details { max-height: none; overflow-y: visible; }
     }
 
     @media (max-width: 640px) {
-      :root {
-        --nav-control-height: 36px;
-      }
-      .navbar-top {
-        padding: 12px 16px;
-        gap: 8px;
-      }
-      .nav-logo {
-        height: 32px;
-      }
-      .nav-actions {
-        gap: 6px;
-      }
-      .nav-btn {
-        padding: 0 11px;
-        font-size: 13px;
-      }
-      .lang-select {
-        font-size: 13px;
-        padding: 0 24px 0 28px;
-      }
-      .nav-search-prompt {
-        font-size: 1.05rem;
-      }
-      .hero {
-        min-height: 300px;
-        padding: 84px 16px;
-      }
-      .hero h1 {
-        font-size: 2.05rem;
-      }
-      .posts-grid {
-        grid-template-columns: 1fr;
-      }
-      .dept-select {
-        width: 100%;
-      }
-      .modal-backdrop {
-        padding: 12px;
-      }
-      .modal-details {
-        padding: 20px;
-      }
+      :root { --nav-control-height: 36px; }
+      .navbar-top { padding: 12px 16px; gap: 8px; }
+      .nav-logo { height: 32px; }
+      .nav-actions { gap: 6px; }
+      .nav-btn { padding: 0 11px; font-size: 13px; }
+      .lang-select { font-size: 13px; padding: 0 24px 0 28px; }
+      .nav-search-prompt { font-size: 1.05rem; }
+      .hero { min-height: 300px; padding: 84px 16px; }
+      .hero h1 { font-size: 2.05rem; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .dept-select { width: 100%; }
+      .modal-backdrop { padding: 12px; }
+      .modal-details { padding: 20px; }
     }
   </style>
 </head>
@@ -1166,7 +1133,6 @@
       </a>
 
       <div class="nav-actions">
-        <!-- Search Icon Trigger Button -->
         <button
           type="button"
           id="searchToggleBtn"
@@ -1187,7 +1153,6 @@
           </svg>
         </button>
 
-        <!-- Language Dropdown -->
         <div class="lang-select-wrapper">
           <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
@@ -1208,7 +1173,6 @@
       </div>
     </div>
 
-    <!-- Full-Width Search Bar Drawer Underneath -->
     <div id="navSearchDrawer" class="nav-search-drawer">
       <div class="nav-search-drawer-inner">
         <span class="nav-search-prompt">What can we help you find today?</span>
@@ -1218,7 +1182,7 @@
             type="text"
             id="searchBar"
             class="nav-search-input"
-            placeholder="Example: Events, Parks, Jobs, 311..."
+            placeholder="Example: Events, Parks, Jobs, Safety, 311..."
             oninput="applyFilters()"
           >
           <button type="submit" class="nav-search-submit" aria-label="Submit search">
@@ -1232,7 +1196,7 @@
     </div>
   </header>
 
-  <!-- 2. Hero Section (Walnut Street Bridge Background) -->
+  <!-- 2. Hero Section -->
   <section class="hero">
     <div class="hero-inner">
       <h1>City of Chattanooga Updates</h1>
@@ -1242,14 +1206,19 @@
 
   <!-- Main Content -->
   <main class="main-wrapper">
-    <!-- 3. Category Pills & Department Filter -->
+    <!-- 3. 9 Card-Sorting Category Pills & Department Filter -->
     <div class="filter-bar">
       <div class="category-pills" id="categoryPills">
         <button type="button" class="pill-btn active" data-category="All updates" onclick="selectCategory('All updates', this)">All updates</button>
-        <button type="button" class="pill-btn" data-category="Events" onclick="selectCategory('Events', this)">Events</button>
-        <button type="button" class="pill-btn" data-category="News" onclick="selectCategory('News', this)">News</button>
-        <button type="button" class="pill-btn" data-category="Resources" onclick="selectCategory('Resources', this)">Resources</button>
-        <button type="button" class="pill-btn" data-category="Jobs" onclick="selectCategory('Jobs', this)">Jobs</button>
+        <button type="button" class="pill-btn" data-category="Local Government in Action" onclick="selectCategory('Local Government in Action', this)">Local Government in Action</button>
+        <button type="button" class="pill-btn" data-category="Events & Connecting" onclick="selectCategory('Events & Connecting', this)">Events & Connecting</button>
+        <button type="button" class="pill-btn" data-category="Community Safety" onclick="selectCategory('Community Safety', this)">Community Safety</button>
+        <button type="button" class="pill-btn" data-category="Advance Your Career" onclick="selectCategory('Advance Your Career', this)">Advance Your Career</button>
+        <button type="button" class="pill-btn" data-category="Help When You Need It" onclick="selectCategory('Help When You Need It', this)">Help When You Need It</button>
+        <button type="button" class="pill-btn" data-category="For Families, Kids & Teens" onclick="selectCategory('For Families, Kids & Teens', this)">For Families, Kids & Teens</button>
+        <button type="button" class="pill-btn" data-category="Grow a Business" onclick="selectCategory('Grow a Business', this)">Grow a Business</button>
+        <button type="button" class="pill-btn" data-category="Applause & Accolades" onclick="selectCategory('Applause & Accolades', this)">Applause & Accolades</button>
+        <button type="button" class="pill-btn" data-category="Volunteer & Give Back" onclick="selectCategory('Volunteer & Give Back', this)">Volunteer & Give Back</button>
       </div>
 
       <select id="deptFilter" class="dept-select" onchange="handleDeptChange()">
@@ -1271,7 +1240,7 @@
     </div>
   </main>
 
-  <!-- 7. Footer (Full-Size Legible Seal) -->
+  <!-- 7. Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -1334,35 +1303,6 @@
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
-    const FEED_MAP = {
-      "All News": "_KxzixUygzbdzu5KA",
-      "Events": "UCma6BIDGdYc5ElW",
-      "City of Chattanooga": "PdN33cuT336K8vmC",
-      "City Job Postings": "qKe272dsP2brLIb5",
-      "Mayor's Updates": "LTs3Zw710ixkkYP7",
-      "311": "NQ181GaRdZgtNKvu",
-      "Arts, Culture, & Creative Economy": "lGTNdiDM9ecyOkNw",
-      "City Council": "Dg85HPBbJpF9xdPh",
-      "Community Development": "eIqe3O4Mlm44tyoP",
-      "Early Learning": "mXQ7ghtQUvXGP9FW",
-      "Family Justice Center": "GNEGjqByj59C1blF",
-      "Fire": "SrwJ0VaTUmXjeUjT",
-      "Library": "US5lBhTDrOIrDydn",
-      "Mayor's Council for Women": "1YjbzL9irBfdGl7C",
-      "Mayor's Council on Disability": "yBRlakwD2dcDSAd1",
-      "Mayor's Council on Livability and Aging": "145MgxnRLU94ZbCa",
-      "Mayor's Youth Council": "82uM5mcbpkIo93Od",
-      "National Park City": "He5YPMK6X7e3y8iM",
-      "Office of Community Health": "eSt1Pg9lB8gSmXYJ",
-      "Office of Family Empowerment": "vgd2eIj4ItLXG65T",
-      "Outdoor Chattanooga": "XVe7oDNfYyUXZOSu",
-      "Parks & Outdoors": "8hFrcyckecmlRG7k",
-      "Police": "fcbU6eKnKMNpgYtd",
-      "Public Works": "zHd32de2UhbxklCC",
-      "Regional Planning Agency": "cFN86DkPgWksrrOs",
-      "Wastewater": "DvnvLL2j92fAm7dz"
-    };
-
     const DEPARTMENT_LIST = [
       "City of Chattanooga", "Mayor's Updates", "311", "Arts, Culture, & Creative Economy",
       "City Council", "Community Development", "Early Learning", "Family Justice Center",
@@ -1372,12 +1312,25 @@
       "Parks & Outdoors", "Police", "Public Works", "Regional Planning Agency", "Wastewater"
     ];
 
-    const RESOURCE_DEPARTMENTS = new Set([
-      "311", "Community Development", "Early Learning", "Family Justice Center",
-      "Library", "Mayor's Council for Women", "Mayor's Council on Disability",
-      "Mayor's Council on Livability and Aging", "Office of Community Health",
-      "Office of Family Empowerment"
+    const VALID_CATEGORIES = new Set([
+      "Local Government in Action",
+      "Events & Connecting",
+      "Community Safety",
+      "Advance Your Career",
+      "Help When You Need It",
+      "For Families, Kids & Teens",
+      "Grow a Business",
+      "Applause & Accolades",
+      "Volunteer & Give Back"
     ]);
+
+    // Backwards-compatibility mapping for older JSON entries
+    const LEGACY_CATEGORY_MAP = {
+      "News": "Local Government in Action",
+      "Events": "Events & Connecting",
+      "Jobs": "Advance Your Career",
+      "Resources": "Help When You Need It"
+    };
 
     const NAME_CLEANUP = {
       "Chattanooga Office of Arts, Culture & Creative Economy": "Arts, Culture, & Creative Economy",
@@ -1418,7 +1371,6 @@
     const PAGE_SIZE = 12;
     let searchPinnedOpen = false;
 
-    /* Expandable Search Drawer Controls */
     function setSearchDrawerState(isOpen, shouldFocus = false) {
       const navbar = document.getElementById('mainNavbar');
       const toggleBtn = document.getElementById('searchToggleBtn');
@@ -1430,18 +1382,14 @@
     }
 
     function openSearchDrawer(fromTrigger = false) {
-      if (fromTrigger) {
-        setSearchDrawerState(true, true);
-      }
+      if (fromTrigger) setSearchDrawerState(true, true);
     }
 
     function toggleSearchDrawer() {
       const navbar = document.getElementById('mainNavbar');
       const willOpen = !navbar.classList.contains('search-expanded');
       searchPinnedOpen = willOpen;
-      if (!willOpen) {
-        document.getElementById('searchBar').blur();
-      }
+      if (!willOpen) document.getElementById('searchBar').blur();
       setSearchDrawerState(willOpen, willOpen);
     }
 
@@ -1488,12 +1436,14 @@
       activeCategory = category;
       document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      fetchAndRender();
+      visibleGridCount = PAGE_SIZE;
+      applyFilters();
     }
 
     function handleDeptChange() {
       activeDepartment = document.getElementById('deptFilter').value;
-      fetchAndRender();
+      visibleGridCount = PAGE_SIZE;
+      applyFilters();
     }
 
     function resetAllFilters() {
@@ -1506,7 +1456,8 @@
       document.querySelectorAll('.pill-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.category === "All updates");
       });
-      fetchAndRender();
+      visibleGridCount = PAGE_SIZE;
+      applyFilters();
     }
 
     function normalizeDepartment(post, fallbackDept = "City of Chattanooga") {
@@ -1523,10 +1474,6 @@
       let imageSrc = post.image || post.thumbnail || "";
       if (!imageSrc && post.attachments && post.attachments[0]) {
         imageSrc = post.attachments[0].url;
-      }
-      if (!imageSrc && post.description_html && typeof post.description_html === 'string' && post.description_html.includes('<img')) {
-        const match = post.description_html.match(/<img[^>]+src="([^">]+)"/);
-        if (match) imageSrc = match[1];
       }
       return imageSrc;
     }
@@ -1554,14 +1501,28 @@
       }
 
       if (!headline) {
-        headline = category === "Events" ? "Community Event" : category === "Jobs" ? "City Career Opportunity" : "City of Chattanooga Update";
+        headline = category === "Events & Connecting" ? "Community Event" : category === "Advance Your Career" ? "City Career Opportunity" : "City of Chattanooga Update";
       }
 
       return { headline, body, fullText: text };
     }
 
     function extractMetadata(post, category, text) {
-      if (category === "Events") {
+      const isEventLike = post.is_event === true || category === "Events & Connecting" || category === "Volunteer & Give Back";
+      if (category === "Advance Your Career") {
+        const salaryMatch = text.match(/(\$[\d,]+(?:\.\d{2})?(?:\s*-\s*\$[\d,]+(?:\.\d{2})?)?(?:\s*\/?\s*(?:hr|hour|yr|year|annually))?)/i);
+        const hoursMatch = text.match(/\b(Full[- ]Time|Part[- ]Time|Seasonal|Temporary)\b/i);
+        if (post.salary || post.hours || salaryMatch || hoursMatch) {
+          return {
+            type: "Jobs",
+            location: post.location || "Chattanooga, TN",
+            hours: post.hours || (hoursMatch ? hoursMatch[1] : "Full-Time"),
+            salary: post.salary || (salaryMatch ? salaryMatch[1] : "See posting")
+          };
+        }
+      }
+
+      if (isEventLike && (post.event_date || post.event_time || post.location || post.is_event === true)) {
         const locMatch = text.match(/(?:Location|Where|📍)\s*:\s*([^\n|•]+)/i);
         const dateMatch = text.match(/(?:Date|When|📅)\s*:\s*([^\n|•]+)/i) || text.match(/\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:,\s*\d{4})?)\b/i);
         const timeMatch = text.match(/(?:Time|⏰)\s*:\s*([^\n|•]+)/i) || text.match(/\b(\d{1,2}(?::\d{2})?\s*(?:AM|PM)(?:\s*-\s*\d{1,2}(?::\d{2})?\s*(?:AM|PM))?)\b/i);
@@ -1574,36 +1535,22 @@
         };
       }
 
-      if (category === "Jobs") {
-        const salaryMatch = text.match(/(\$[\d,]+(?:\.\d{2})?(?:\s*-\s*\$[\d,]+(?:\.\d{2})?)?(?:\s*\/?\s*(?:hr|hour|yr|year|annually))?)/i);
-        const hoursMatch = text.match(/\b(Full[- ]Time|Part[- ]Time|Seasonal|Temporary)\b/i);
-        return {
-          type: "Jobs",
-          location: post.location || "Chattanooga, TN",
-          hours: post.hours || (hoursMatch ? hoursMatch[1] : "Full-Time"),
-          salary: post.salary || (salaryMatch ? salaryMatch[1] : "See posting")
-        };
-      }
-
       return null;
     }
 
-    function normalizePost(rawPost, forcedCategory = null, fallbackDept = "City of Chattanooga", index = 0) {
-      const dept = normalizeDepartment(rawPost, fallbackDept);
-      let category = forcedCategory || rawPost.category;
+    function normalizeCategory(rawPost, dept) {
+      const cat = rawPost.category;
+      if (cat && VALID_CATEGORIES.has(cat)) return cat;
+      if (cat && LEGACY_CATEGORY_MAP[cat]) return LEGACY_CATEGORY_MAP[cat];
+      if (rawPost.is_event === true) return "Events & Connecting";
+      if (dept === "City Job Postings") return "Advance Your Career";
+      if (dept === "Police" || dept === "Fire") return "Community Safety";
+      return "Local Government in Action";
+    }
 
-      if (!category) {
-        if (rawPost.is_event === true) {
-          category = "Events";
-        } else if (dept === "City Job Postings" || /apply now|job posting|salary|hiring/i.test(rawPost.content_text || "")) {
-          category = "Jobs";
-        } else if (RESOURCE_DEPARTMENTS.has(dept)) {
-          category = "Resources";
-        } else {
-          category = "News";
-        }
-      }
-
+    function normalizePost(rawPost, index = 0) {
+      const dept = normalizeDepartment(rawPost, "City of Chattanooga");
+      const category = normalizeCategory(rawPost, dept);
       const { headline, body, fullText } = parsePostCopy(rawPost, category);
       const meta = extractMetadata(rawPost, category, rawPost.content_text || "");
 
@@ -1630,86 +1577,37 @@
       };
     }
 
-    async function fetchJsonSafe(url, fallback) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) return fallback;
-        return await res.json();
-      } catch (e) {
-        console.warn("Fetch skipped:", url, e);
-        return fallback;
-      }
-    }
-
-    async function fetchAndRender() {
+    async function loadFeedFromBackendJson() {
       const statusEl = document.getElementById('status-msg');
-      const featuredEl = document.getElementById('featured-container');
-      const gridEl = document.getElementById('posts-grid');
-      const loadMoreBtn = document.getElementById('loadMoreBtn');
-
       statusEl.style.display = 'block';
-      statusEl.textContent = 'Loading updates...';
-      featuredEl.innerHTML = '';
-      gridEl.innerHTML = '';
-      loadMoreBtn.classList.add('hidden');
+      statusEl.textContent = 'Loading City of Chattanooga updates...';
 
-      let rawItems = [];
+      try {
+        const res = await fetch('./processed_city_feed.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.items || []);
 
-      if (activeCategory === "Events") {
-        const [aiData, rssData] = await Promise.all([
-          fetchJsonSafe('./processed_city_feed.json', []),
-          fetchJsonSafe(`https://rss.app/feeds/v1.1/${FEED_MAP["Events"]}.json`, { items: [] })
-        ]);
+        const seen = new Set();
+        allLoadedPosts = items
+          .map((p, i) => normalizePost(p, i))
+          .filter(item => {
+            if (!item.url || item.url === "#") return true;
+            if (seen.has(item.url)) return false;
+            seen.add(item.url);
+            return true;
+          })
+          .sort((a, b) => new Date(b.dateRaw || 0) - new Date(a.dateRaw || 0));
 
-        const aiEvents = (Array.isArray(aiData) ? aiData : [])
-          .filter(p => p && p.is_event === true)
-          .map((p, i) => normalizePost(p, "Events", "City of Chattanooga", i));
+        renderedPostsById.clear();
+        allLoadedPosts.forEach(p => renderedPostsById.set(p.id, p));
 
-        const rssEvents = (rssData.items || []).map((p, i) => normalizePost(p, "Events", "City of Chattanooga", i + 1000));
-        rawItems = [...aiEvents, ...rssEvents];
-
-      } else if (activeCategory === "Jobs") {
-        const rssData = await fetchJsonSafe(`https://rss.app/feeds/v1.1/${FEED_MAP["City Job Postings"]}.json`, { items: [] });
-        rawItems = (rssData.items || []).map((p, i) => normalizePost(p, "Jobs", "City of Chattanooga", i));
-
-      } else if (activeDepartment !== "All departments") {
-        const feedId = FEED_MAP[activeDepartment] || FEED_MAP["All News"];
-        const rssData = await fetchJsonSafe(`https://rss.app/feeds/v1.1/${feedId}.json`, { items: [] });
-        rawItems = (rssData.items || []).map((p, i) => normalizePost(p, null, activeDepartment, i));
-
-      } else {
-        const [allNewsData, aiData, jobsData] = await Promise.all([
-          fetchJsonSafe(`https://rss.app/feeds/v1.1/${FEED_MAP["All News"]}.json`, { items: [] }),
-          fetchJsonSafe('./processed_city_feed.json', []),
-          activeCategory === "All updates"
-            ? fetchJsonSafe(`https://rss.app/feeds/v1.1/${FEED_MAP["City Job Postings"]}.json`, { items: [] })
-            : Promise.resolve({ items: [] })
-        ]);
-
-        const newsPosts = (allNewsData.items || []).map((p, i) => normalizePost(p, null, "City of Chattanooga", i));
-        const aiEventPosts = (Array.isArray(aiData) ? aiData : [])
-          .filter(p => p && p.is_event === true)
-          .map((p, i) => normalizePost(p, "Events", "City of Chattanooga", i + 2000));
-        const jobPosts = (jobsData.items || []).map((p, i) => normalizePost(p, "Jobs", "City of Chattanooga", i + 4000));
-
-        rawItems = [...aiEventPosts, ...newsPosts, ...jobPosts];
+        visibleGridCount = PAGE_SIZE;
+        applyFilters();
+      } catch (err) {
+        console.error("Failed to load processed_city_feed.json:", err);
+        statusEl.textContent = 'Unable to load processed_city_feed.json. Make sure your local server is running (python3 -m http.server 8000).';
       }
-
-      const seen = new Set();
-      allLoadedPosts = rawItems
-        .filter(item => {
-          if (!item.url || item.url === "#") return true;
-          if (seen.has(item.url)) return false;
-          seen.add(item.url);
-          return true;
-        })
-        .sort((a, b) => new Date(b.dateRaw || 0) - new Date(a.dateRaw || 0));
-
-      renderedPostsById.clear();
-      allLoadedPosts.forEach(p => renderedPostsById.set(p.id, p));
-
-      visibleGridCount = PAGE_SIZE;
-      applyFilters();
     }
 
     function applyFilters() {
@@ -1787,7 +1685,6 @@
       let featuredIdx = filteredPosts.findIndex(p => p.image);
       if (featuredIdx === -1) featuredIdx = 0;
       const featuredPost = filteredPosts[featuredIdx];
-
       const remainingPosts = filteredPosts.filter((_, idx) => idx !== featuredIdx);
 
       const featuredExcerpt = featuredPost.body.length > 260
@@ -1809,7 +1706,7 @@
                     <span class="post-date">${escapeHtml(featuredPost.dateFormatted)}</span>
                   </div>
                 </div>
-                <span class="category-badge" data-cat="${escapeHtml(featuredPost.category)}">${escapeHtml(featuredPost.category)}</span>
+                <span class="category-badge" data-cat="${escapeHtml(featuredPost.category)}" title="${escapeHtml(featuredPost.category)}">${escapeHtml(featuredPost.category)}</span>
               </div>
 
               <h2 class="featured-title">${escapeHtml(featuredPost.headline)}</h2>
@@ -1837,7 +1734,7 @@
                   <span class="post-date">${escapeHtml(post.dateFormatted)}</span>
                 </div>
               </div>
-              <span class="category-badge" data-cat="${escapeHtml(post.category)}">${escapeHtml(post.category)}</span>
+              <span class="category-badge" data-cat="${escapeHtml(post.category)}" title="${escapeHtml(post.category)}">${escapeHtml(post.category)}</span>
             </div>
 
             <div class="card-media-wrapper ${post.image ? '' : 'no-image'}">
@@ -1890,6 +1787,7 @@
       document.getElementById('modalDate').textContent = post.dateFormatted;
       catBadge.textContent = post.category;
       catBadge.setAttribute('data-cat', post.category);
+      catBadge.setAttribute('title', post.category);
       document.getElementById('modalTitle').textContent = post.headline;
 
       const fullContent = post.body && post.body !== post.headline ? post.body : post.fullText;
@@ -1916,9 +1814,7 @@
     }
 
     function handleBackdropClick(event) {
-      if (event.target.id === 'postModal') {
-        closePostModal();
-      }
+      if (event.target.id === 'postModal') closePostModal();
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1953,7 +1849,7 @@
 
     // Initialize
     initDepartmentDropdown();
-    fetchAndRender();
+    loadFeedFromBackendJson();
   </script>
 </body>
 
